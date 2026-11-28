@@ -166,3 +166,6 @@ locally when they can.
 - FIX CONFLICTING skills-visionary visionary SKILL: take main prose, re-pin tip-unique check tool + Do-not; rebuild catalog hashes
 - Committed mcp-catalog data/dag.json must include every catalog skill; CI check-dag then sync-dag + git diff --exit-code so Amplify sync cannot hide drift.
 - skills-visionary harvest MRB: tip CI may need --no-assume-unchanged on apps/mcp-catalog/data and restore feature-request label pin; use worktree mrb_merge_gate.py --merge when install-root gate lacks --merge
+<!-- harvest-tip:intake-in_ens_17968cabe3d6 -->
+- When the operator revises product shape off a named host, delete that host from LOCKED before gh repo create.
+<!-- harvest-lessons-eof -->
