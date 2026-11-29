@@ -1,5 +1,11 @@
 # Skill harvest log
 
+## 2026-11-29 - digest linkage
+
+- Run `python tools/check_fr_digest_linkage.py` before claiming a digest park.
+- A Children heading of bullet lines is not a table of `#N`.
+- The label `digest` fails even when `fr-digest` is also present.
+
 ## 2026-11-23 - VIS-D1..D4 Depends-on park lessons (VIS-D5 harvest)
 
 - Theme: Depends-on preconditions (Plan stamps + Jeeves skip-until-closed).
@@ -328,3 +334,11 @@ Plan sets `hold` **only** on the **parent** `fr-digest`. Nested/phase digests an
 | Lesson | New product ask.ntsa.uk: Parent Digest + app folder on priority-mcp; Jeeves webhook nested Digest on bobiverse; Depends-on bobiverse#9143 (BOB-SOFA); web.config holds model+Medatech URL+creds (example only in git); file-all Digests+FRs; no airc. |
 | Evidence | priority-mcp#860–#885 + docs PR #886; bobiverse#10031–#10034 + docs #10036. |
 | Books | visionary |
+
+## 2026-11-29 - plan-queue-gantt
+
+| Field | Value |
+|---|---|
+| Lesson | Before filing, draw FRs as a GANTT. One bar is one seat-sized job. Depends-on only when the later bar cannot be tested until the earlier issue is closed. Parallel bars depend on the digest and any shared predecessor, not on each other. A digest child can still be an omnibus. |
+| Evidence | bobiverse#9972 already split an epic, and child #9974 still bundled several testable surfaces; one seat spent a day on that single issue while other agents pull the same queue. |
+| Books | plan-queue-gantt, visionary |

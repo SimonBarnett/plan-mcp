@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "built": "2026-11-26",
+  "built": "2026-11-29",
   "repo": "SimonBarnett/skills-visionary",
   "lessonsRoot": "docs/skill-sources/skills-visionary",
-  "nodeCount": 10,
-  "edgeCount": 17,
+  "nodeCount": 11,
+  "edgeCount": 18,
   "defaults": {
     "maxSkills": 8,
     "maxBytes": 24000
@@ -115,6 +115,18 @@
       ]
     },
     {
+      "id": "skill:plan-queue-gantt",
+      "type": "catalog-skill",
+      "title": "plan queue gantt",
+      "path": "apps/mcp-catalog/catalog/plan-queue-gantt/SKILL.md",
+      "topic": "plan",
+      "summary": "Shape digests and FRs as a GANTT before filing so many Bob seats can work in parallel. Use when creating FRs, an fr-digest, Depends-on lines, or when a Plan seat is about to chain every slice. Stamps ",
+      "triggers": [
+        "plan queue gantt",
+        "plan-queue-gantt"
+      ]
+    },
+    {
       "id": "skill:visionary",
       "type": "catalog-skill",
       "title": "visionary",
@@ -205,6 +217,11 @@
     },
     {
       "from": "skill:plan-mcp-setup",
+      "to": "topic:plan",
+      "rel": "loads_topic"
+    },
+    {
+      "from": "skill:plan-queue-gantt",
       "to": "topic:plan",
       "rel": "loads_topic"
     },

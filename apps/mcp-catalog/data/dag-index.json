@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "built": "2026-11-26",
+  "built": "2026-11-29",
   "note": "Slim index for skills-visionary plan DAG (FR #81).",
-  "nodeCount": 10,
+  "nodeCount": 11,
   "defaults": {
     "maxSkills": 8,
     "maxBytes": 24000
@@ -52,6 +52,11 @@
       "id": "skill:plan-mcp-setup",
       "type": "catalog-skill",
       "title": "plan mcp setup"
+    },
+    {
+      "id": "skill:plan-queue-gantt",
+      "type": "catalog-skill",
+      "title": "plan queue gantt"
     },
     {
       "id": "skill:visionary",
