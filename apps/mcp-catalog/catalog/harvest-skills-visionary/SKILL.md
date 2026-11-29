@@ -173,4 +173,6 @@ locally when they can.
 - On digest approval, file the parent and every small child in the same turn, and merge the docs PR when required checks pass. Bind lookups to a reader already on main.
 <!-- harvest-tip:intake-in_ens_15f690cff789 -->
 - When the user says a check is part of the built exe, do not plan a sidecar script or a Windows scheduled task.
+<!-- harvest-tip:intake-in_ens_17968cabe3d6 -->
+- When the operator revises product shape off a named host, delete that host from LOCKED before gh repo create.
 <!-- harvest-lessons-eof -->
