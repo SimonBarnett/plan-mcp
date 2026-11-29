@@ -169,4 +169,6 @@ locally when they can.
 <!-- harvest-tip:intake-in_ens_084db6d272db -->
 - Draw the digest as a GANTT before filing. Depends-on only when the later bar cannot be tested until the earlier issue is closed.
 - Before claiming a digest park, run tools/check_fr_digest_linkage.py. A Children heading with bullet lines is not a table of #N, and the label digest fails even when fr-digest is also present.
+<!-- harvest-tip:intake-in_ens_d78eb446217d -->
+- On digest approval, file the parent and every small child in the same turn, and merge the docs PR when required checks pass. Bind lookups to a reader already on main.
 <!-- harvest-lessons-eof -->
