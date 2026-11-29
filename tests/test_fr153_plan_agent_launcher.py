@@ -45,6 +45,9 @@ def test_fr153_program_flags():
         "AGENTS.md",
         ".grok",
         "skills",
+        "OpeningBrief",
+        "ask_user_question",
+        "Project shape",
     ):
         assert needle in prog, f"Program.cs missing {needle}"
 
