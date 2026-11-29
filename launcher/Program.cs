@@ -12,6 +12,9 @@ static class Program
 {
     static bool DryRun, Smoke;
     static string? RootOverride = Environment.GetEnvironmentVariable(PlanRoot.EnvName);
+    static string Model = "";
+    static string Context = "";
+    static string Effort = "";
 
     // Same banner rule as PriorityAgent FR #267: InformationalVersion X.Y.Z(+sha).
     internal static string LauncherBannerVersion()
@@ -61,6 +64,9 @@ static class Program
                 case "--dry-run": DryRun = true; break;
                 case "--smoke": Smoke = true; break;
                 case "--root": RootOverride = Next(); break;
+                case "--model": Model = Next().Trim(); break;
+                case "--context": Context = Next().Trim(); break;
+                case "--effort": Effort = Next().Trim(); break;
                 case "-h":
                 case "--help":
                 case "/?":
@@ -118,6 +124,25 @@ static class Program
             return 0;
         }
 
+        if (Model.Length == 0 || Context.Length == 0 || Effort.Length == 0)
+        {
+            try { ModelsWebhook.TryFillMissing(ref Model, ref Context, ref Effort, "Plan"); }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine("models webhook: " + ex.Message);
+            }
+        }
+        Console.WriteLine($"settings model={Model} context={Context} effort={Effort} source=models-webhook");
+        if (Model.Length == 0)
+        {
+            Console.Error.WriteLine("FATAL: Weights has no Plan model (GET /bob/v1/models).");
+            return 3;
+        }
+        string effort = Effort.ToLowerInvariant();
+        if (effort != "low" && effort != "medium" && effort != "high") effort = "";
+        if (Context.Length > 0)
+            Console.WriteLine("context-not-passed: unsupported-by-cli context=" + Context);
+
         string? grok = FindGrok();
         if (grok is null)
         {
@@ -148,9 +173,15 @@ static class Program
                      "--cwd", root,
                      "--permission-mode", "plan",
                      "--session-id", sessionId,
-                     OpeningBrief,
+                     "--model", Model,
                  })
             psi.ArgumentList.Add(arg);
+        if (effort.Length > 0)
+        {
+            psi.ArgumentList.Add("--reasoning-effort");
+            psi.ArgumentList.Add(effort);
+        }
+        psi.ArgumentList.Add(OpeningBrief);
 
         Console.WriteLine($"cli: {grok}");
         Console.WriteLine($"session: {sessionId}");
