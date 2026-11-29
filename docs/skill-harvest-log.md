@@ -1,5 +1,11 @@
 # Skill harvest log
 
+## 2026-11-29 - digest linkage
+
+- Run `python tools/check_fr_digest_linkage.py` before claiming a digest park.
+- A Children heading of bullet lines is not a table of `#N`.
+- The label `digest` fails even when `fr-digest` is also present.
+
 ## 2026-11-23 - VIS-D1..D4 Depends-on park lessons (VIS-D5 harvest)
 
 - Theme: Depends-on preconditions (Plan stamps + Jeeves skip-until-closed).

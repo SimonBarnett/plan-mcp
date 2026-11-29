@@ -168,4 +168,5 @@ locally when they can.
 - skills-visionary harvest MRB: tip CI may need --no-assume-unchanged on apps/mcp-catalog/data and restore feature-request label pin; use worktree mrb_merge_gate.py --merge when install-root gate lacks --merge
 <!-- harvest-tip:intake-in_ens_084db6d272db -->
 - Draw the digest as a GANTT before filing. Depends-on only when the later bar cannot be tested until the earlier issue is closed.
+- Before claiming a digest park, run tools/check_fr_digest_linkage.py. A Children heading with bullet lines is not a table of #N, and the label digest fails even when fr-digest is also present.
 <!-- harvest-lessons-eof -->
