@@ -171,4 +171,6 @@ locally when they can.
 - Before claiming a digest park, run tools/check_fr_digest_linkage.py. A Children heading with bullet lines is not a table of #N, and the label digest fails even when fr-digest is also present.
 <!-- harvest-tip:intake-in_ens_d78eb446217d -->
 - On digest approval, file the parent and every small child in the same turn, and merge the docs PR when required checks pass. Bind lookups to a reader already on main.
+<!-- harvest-tip:intake-in_ens_15f690cff789 -->
+- When the user says a check is part of the built exe, do not plan a sidecar script or a Windows scheduled task.
 <!-- harvest-lessons-eof -->
