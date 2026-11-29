@@ -111,3 +111,25 @@ jobs:
           name: plan-agent-exe
           path: launcher/out/PlanAgent.exe
           if-no-files-found: error
+
+  release-icon:
+    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'plan-v')
+    needs: validate
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Attach plan-gantt.ico to the plan-v release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $ico = "apps/plan_agent/assets/plan-gantt.ico"
+          if (-not (Test-Path -LiteralPath $ico)) { throw "missing $ico" }
+          gh release view $tag --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --repo $env:GITHUB_REPOSITORY --title $tag --notes "Plan Agent $tag"
+          }
+          gh release upload $tag $ico --repo $env:GITHUB_REPOSITORY --clobber
