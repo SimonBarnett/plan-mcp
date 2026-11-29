@@ -21,17 +21,20 @@ def test_harvest_skills_visionary_intake_first_no_gh_required():
         r"(?i)(plan\s+harvest|honesty.?box).{0,80}(requires|must)\s+(gh\s+login|github\s+credentials)"
     )
     assert not forbid.search(text), "must not require gh login for Plan harvest"
-    # gh branch+PR is optional, not the default gate.
-    assert "optional" in text.lower()
+    assert "gh pr create" in text
+    assert "Not GitHub" in text
+    assert "optional extra" not in text
     assert "Flush" in text
 
 
 def test_visionary_skill_points_intake_not_branch_pr_only():
     text = VISIONARY.read_text(encoding="utf-8")
-    assert "Bob intake first" in text or "intake first" in text.lower()
+    assert "Bob intake only" in text or "Bob intake first" in text or "intake first" in text.lower()
     assert "SimonBarnett/skills-visionary" in text
     assert "Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/skills-visionary" in text
     assert "no GitHub credentials required" in text or "No GitHub credentials" in text
     # Old mandatory-only "branch + PR" line must be gone from Harvest section.
     harvest = text.split("## Harvest", 1)[-1].split("## Do not", 1)[0]
     assert "branch + PR; never harvest push" not in harvest
+    assert "gh pr create" in harvest
+    assert "Bob intake only" in harvest

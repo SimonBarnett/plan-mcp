@@ -141,12 +141,14 @@ static class Program
             UseShellExecute = false,
         };
         // Match bobiverse-bob-plan Grok argv shape (permission-mode plan, new session).
+        // Positional PROMPT starts the interactive session (not --single).
         foreach (string arg in new[]
                  {
                      "--no-auto-update", "--no-alt-screen",
                      "--cwd", root,
                      "--permission-mode", "plan",
                      "--session-id", sessionId,
+                     OpeningBrief,
                  })
             psi.ArgumentList.Add(arg);
 
@@ -220,7 +222,20 @@ static class Program
               --help, -h     this help
 
             Default (no flags): resolve plan-agent, then start grok in that folder
-            with --permission-mode plan and a new session id.
+            with --permission-mode plan, a new session id, and the opening-brief
+            prompt (what we are building, new repo vs feature request, shape).
             """);
     }
+
+    // Interactive start prompt. Cards live in the visionary skill; this line
+    // makes the seat walk them before a vision pack.
+    internal const string OpeningBrief =
+        "You are the Plan agent. Before any vision pack, park, or repo create, "
+        + "ask the operator clarifying questions and wait. Use multiple-choice cards "
+        + "(ask_user_question) when the harness has them. Order: (1) What are we building? "
+        + "one plain sentence. (2) New public SimonBarnett repo, or a feature request on "
+        + "an existing owner/repo (name the repo). (3) Project shape: service, website, or app. "
+        + "Then success, stack, architecture, and HTML mocks when there is a UI. "
+        + "Skip a card only when this message already answers it. "
+        + "Goal: the best possible brief. Load the visionary skill and follow it.";
 }

@@ -37,10 +37,10 @@ Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary -Summary '...' -
 Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary -Flush
 ```
 
-When `gh` is authenticated **and** you already edited a skill in a local
-clone, a branch + PR is an **optional** extra (never push `origin/main`).
-Intake alone is enough for honesty-box success on a Plan seat with no
-`gh` login. Never put tokens in harvest bodies.
+Skill changes (`-Kind skill`) and tool changes (`-Kind fr`) for
+`SimonBarnett/skills-visionary` go through that intake. Do **not** open
+them with `gh pr create` or any other GitHub pull request. Never push
+`origin/main`. Never put tokens in harvest bodies.
 
 If you learn a repeatable visionary rule (trigger, measurable success,
 shape/stack/mocks, plan-git webhook/PR path), edit the skill **now** when
@@ -75,9 +75,9 @@ Route order:
    -> `POST https://bob.ntsa.uk/bob/v1/intake` (HTTP 202). Offline: local
    outbox queue; `Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary -Flush` retries.
 2. **Session closer (always):** `Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary -Summary '...' -Lesson '...'` then `-Flush`.
-3. **Optional when credentials exist:** `gh` branch + PR into this repo for
-   in-tree skill edits. Never a substitute for intake when `gh` is missing.
-   Never push `origin/main`. Never invent or paste tokens into bodies.
+3. **Not GitHub.** Do not open a pull request for a skill or tool change
+   on this repo. Intake is the publish path. Never push `origin/main`.
+   Never invent or paste tokens into bodies.
 
 Never ask anyone to create a GitHub account just to report back.
 Never instruct that Plan harvest **requires** `gh login`.

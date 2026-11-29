@@ -22,8 +22,9 @@ for fleet tooling (worker, Jeeves, tray, intake plumbing). If a tip lands on
 bobiverse with Plan how-to-plan content: close it MOVED citing the
 skills-visionary tip (or re-file here); never leave both open.
 
-Intake-first (FR-K / #87): no `gh` login required on a Plan seat. A branch+PR
-is optional when credentials exist; never a substitute for intake.
+Intake-only for skill and tool changes (FR-K / #87): no `gh` login on a
+Plan seat. File them with Bob intake on `SimonBarnett/skills-visionary`.
+Do not open those changes with `gh pr create`.
 
 ## Skills to load
 
