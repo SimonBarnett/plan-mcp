@@ -37,10 +37,10 @@ Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary -Summary '...' -
 Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary -Flush
 ```
 
-When `gh` is authenticated **and** you already edited a skill in a local
-clone, a branch + PR is an **optional** extra (never push `origin/main`).
-Intake alone is enough for honesty-box success on a Plan seat with no
-`gh` login. Never put tokens in harvest bodies.
+Skill changes (`-Kind skill`) and tool changes (`-Kind fr`) for
+`SimonBarnett/skills-visionary` go through that intake. Do **not** open
+them with `gh pr create` or any other GitHub pull request. Never push
+`origin/main`. Never put tokens in harvest bodies.
 
 If you learn a repeatable visionary rule (trigger, measurable success,
 shape/stack/mocks, plan-git webhook/PR path), edit the skill **now** when
@@ -75,9 +75,9 @@ Route order:
    -> `POST https://bob.ntsa.uk/bob/v1/intake` (HTTP 202). Offline: local
    outbox queue; `Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary -Flush` retries.
 2. **Session closer (always):** `Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary -Summary '...' -Lesson '...'` then `-Flush`.
-3. **Optional when credentials exist:** `gh` branch + PR into this repo for
-   in-tree skill edits. Never a substitute for intake when `gh` is missing.
-   Never push `origin/main`. Never invent or paste tokens into bodies.
+3. **Not GitHub.** Do not open a pull request for a skill or tool change
+   on this repo. Intake is the publish path. Never push `origin/main`.
+   Never invent or paste tokens into bodies.
 
 Never ask anyone to create a GitHub account just to report back.
 Never instruct that Plan harvest **requires** `gh login`.
@@ -166,6 +166,11 @@ locally when they can.
 - FIX CONFLICTING skills-visionary visionary SKILL: take main prose, re-pin tip-unique check tool + Do-not; rebuild catalog hashes
 - Committed mcp-catalog data/dag.json must include every catalog skill; CI check-dag then sync-dag + git diff --exit-code so Amplify sync cannot hide drift.
 - skills-visionary harvest MRB: tip CI may need --no-assume-unchanged on apps/mcp-catalog/data and restore feature-request label pin; use worktree mrb_merge_gate.py --merge when install-root gate lacks --merge
+<!-- harvest-tip:intake-in_ens_084db6d272db -->
+- Draw the digest as a GANTT before filing. Depends-on only when the later bar cannot be tested until the earlier issue is closed.
+- Before claiming a digest park, run tools/check_fr_digest_linkage.py. A Children heading with bullet lines is not a table of #N, and the label digest fails even when fr-digest is also present.
+<!-- harvest-tip:intake-in_ens_d78eb446217d -->
+- On digest approval, file the parent and every small child in the same turn, and merge the docs PR when required checks pass. Bind lookups to a reader already on main.
 <!-- harvest-tip:intake-in_ens_15f690cff789 -->
 - When the user says a check is part of the built exe, do not plan a sidecar script or a Windows scheduled task.
 <!-- harvest-lessons-eof -->

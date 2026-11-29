@@ -1,0 +1,8 @@
+{
+  "digest": {
+    "number": 10483,
+    "labels": ["feature-request", "fr-digest", "digest", "hold"],
+    "body_file": "bad-digest.body.md"
+  },
+  "children": []
+}

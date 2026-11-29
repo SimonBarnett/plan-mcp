@@ -9,6 +9,8 @@ description: >
   installing the full agentic_build pack. Use when creating a new product
   repo, repo intake, TipForm Plan->Grok/Cursor, parking or dispatching a
   feature request, big picture, full scope, or /visionary.
+  Before chaining Depends-on or filing the digest chart, load
+  plan-queue-gantt.
 ---
 
 # Visionary (new product and feature requests)
@@ -26,22 +28,28 @@ PR worker. TipForm **Plan** seats load **this pack only**
 ### CAST IRON — opening intake (ask first)
 
 At the **start** of a Plan session, before drafting a vision pack, parking,
-or `gh repo create`, ask the operator (unless the same turn already answers
-both clearly):
+or `gh repo create`, ask the operator with **cards** and wait. The launcher
+passes this as the grok positional prompt. Prefer `ask_user_question` (or
+the harness equivalent). One card at a time, in this order, unless that
+same message already answers the card:
 
 1. **What are we building?** — one plain sentence of product intent (or the
    change they want in the world).
 2. **New repo or feature request?** — create a **new** public
    `SimonBarnett/<name>` repo, **or** write an FR against an **existing**
-   repo? If FR: **which `owner/repo`?**
+   repo? If FR: **which `owner/repo`?** Card choices: New repo / Feature
+   request. Then ask the name or `owner/repo` if it is still missing.
+3. **Project shape** — one primary: **service**, **website**, or **app**.
+   Card choices are those three. A hybrid names which surface is the product.
 
-Do not assume new-product vs FR from vibe. Do not start `plan-create-repo`
-or an existing-repo gap analysis until path (2) is answered. Prefer a short
-multiple-choice ask when the harness supports it (`ask_user_question` /
-equivalent); otherwise ask in plain chat and wait.
+Do not assume new-product vs FR, or shape, from vibe. Do not start
+`plan-create-repo` or an existing-repo gap analysis until (2) and (3) are
+answered. After the three cards, keep asking until the brief is good enough
+to lock: success (metric, target, how-measured, fail-when), stack,
+architecture, and HTML mocks when there is a UI. The intent is the best
+possible brief, not a silent vision pack.
 
-Skip the ask only when the operator already named the product intent **and**
-either “new repo” or an explicit existing `owner/repo` in that request.
+Skip a card only when the operator already answered it in that request.
 
 ### Gates before park / create
 
@@ -88,6 +96,16 @@ Poetry is not a target. If you cannot score it later, it is UNKNOWN.
 > prose with no CI check or command; implement PR lands without the
 > named CI evidence (MRB treats missing CI as FAIL). Digest parents are
 > go-gates only and do not need product CI Testable rows.
+
+### Queue GANTT (before the filing turn)
+
+Load **plan-queue-gantt** before you chain `Depends-on` or file the
+digest. Many seats pull one queue and each seat gets one issue. One bar
+is one job. An arrow exists only when the later bar cannot be tested
+until the earlier issue is closed. Parallel bars depend on the digest
+(and any shared predecessor) only. "Prior-slice" below means that real
+predecessor, not "the FR filed just before this one". File every bar in
+the approved turn. This skill still owns the stamps.
 
 ### New product
 
@@ -324,6 +342,7 @@ the data, never to this skill book. No secrets in exports or commits.
 
 - **Operator-named digest / product home (how-to-plan):** when the operator pastes a digest URL and says file an FR there, park the child on **that digest's repo** with Depends-on: #<digest> and patch that digest's **body** Children table. Do **not** redirect airc/bobiverse install FRs into priority-mcp (or the reverse) because the Plan session was already working another product tree. Airc MSI/install FRs stay on SimonBarnett/bobiverse.
 - **CAST IRON — fr-digest label only (FR #253 / operator 2026-11-25):** Plan digest issues use label **`fr-digest` only**. Do **not** also add `digest` (duplication). Parent: `fr-digest` + `hold` (+ `feature-request` when used). Nested digests: `fr-digest` without `hold`. Same-turn repair: if both labels were stamped, remove `digest` and keep `fr-digest`. Prove with `python tools/check_fr_digest_explain_flag.py` (requires `fr-digest`, rejects dual `digest`+`fr-digest`). Fail-when: Plan dual-stamps `digest` and `fr-digest` on a digest issue.
+- **CAST IRON — digest linkage (operator 2026-11-29):** a digest is valid only when the label set has `fr-digest` and not `digest`, the body `## Children` table has one `| #N |` row per child, and each child body has `Depends-on: #<digest>` (or `owner/repo#N`). Prose bullets under Children are not a table. Run `python tools/check_fr_digest_linkage.py docs/fixtures/fr-digest-linkage/ok-stamp.json` (exit 0) and the bad stamp (exit non-zero) before claiming a park. Fail-when: the bad fixture exits 0, or a seat files a digest whose children are still unfiled prose.
 - **CAST IRON — installation FRs vs coding (operator 2026-11-25 / FR #267):** An FR **may** specify **installation**. An **installation FR** MUST NOT contain **coding tasks that do not need to be machine-pinned**. Keep install/ops/host steps (fleet install, service restart, pin/`require_machine`/`needs-<machine>` live proof) in the installation issue. Put portable code/docs/tests in a **separate** child under the same digest (usually unpinned / any seat). When order matters: code child first, installation child `Depends-on: #<code>`. Fail-when: one FR mixes any-seat coding with machine-pinned install work.
 - **CAST IRON — merge all docs PRs automatically without CI (FR #252 / operator 2026-11-25 + 2026-11-26):** After Plan opens a **docs** PR (vision park, FR index, mocks, skill-doc park, README/docs-only amend, how-to-plan harvest), Plan **merges it in the same turn** — **no MRB**, **no waiting for CI**, **no `--auto`**. Use `gh pr merge <n> --squash --admin` (or repo default + `--admin`) when branch protection requires status checks. Applies to **every** Plan docs/skill-doc PR in the session. Non-docs product/code PRs keep normal CI + MRB when required. Fail-when: Plan leaves docs PRs open for CI/MRB/operator merge; uses `--auto` and walks away; or claims the no-CI exception for non-docs tips.
 - **CAST IRON — hold only on the parent digest (operator 2026-11-25):**
@@ -390,13 +409,16 @@ the data, never to this skill book. No secrets in exports or commits.
 When this session creates or changes a skill playbook, **always** run
 honesty-box harvest to the **relevant home repo in the same turn**.
 Foundation: `harvest-agent-skills`. Visionary/plan-git learnings ->
-`SimonBarnett/skills-visionary` via **Bob intake first** (FR-K / #87):
-`Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/skills-visionary`
-and `Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary`
- -  **no GitHub credentials required**. A `gh` branch + PR is optional when
-authenticated; never harvest-push `main`; never require `gh login` on a
-Plan seat. New product skill books -> that product repo's
-`harvest-agent-skills` twin. Do not ask permission; do not defer.
+`SimonBarnett/skills-visionary` via **Bob intake only** (FR-K / #87):
+`Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/skills-visionary -Kind skill`
+(or `-Kind fr` for a tool change) and
+`Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary -Flush`.
+**No GitHub credentials required.** Skill and tool changes for this repo
+go through that intake. Do **not** open them with `gh pr create` or any
+other GitHub pull request. Never harvest-push `main`. Never require
+`gh login` on a Plan seat. New product skill books -> that product repo's
+`harvest-agent-skills` twin, still via intake on that repo. Do not ask
+permission; do not defer.
 
 Harvest **how-to-plan lessons only** (process, pitfalls, repo-setup
 steps). The plan itself - requirements, designs, architecture or product
@@ -417,7 +439,10 @@ A tip whose only file is `docs/intake-harvest` never enters review. To unblock a
 - Install full `agentic_build` / `agentic_irc` onto Plan seats just to
   create a repo or set webhooks  -  use `plan-*` skills in this pack.
 - Split architecture or stack into a second skill (sections of this one).
-- End a turn with new skills only in chat/temp/`~/.grok` and no home PR.
+- End a turn with new skills or tool changes only in chat/temp/`~/.grok`
+  and no Bob intake on `SimonBarnett/skills-visionary`.
+- Open a skills-visionary skill or tool change with `gh pr create` (intake
+  is the path).
 - File an **omnibus** FR (many independent slices in one issue)  -  CAST
   IRON FR #90; unpaid / non-frontier seats cannot safely carry those.
 - Leave prepared Digests or FRs as **unfiled drafts** after approve
@@ -432,6 +457,7 @@ A tip whose only file is `docs/intake-harvest` never enters review. To unblock a
   one-step park needs a digest so the operator can filter epics to release.
 - Mix **portable coding** (any-seat code/docs/tests) into an **installation** FR that needs machine pin / host ops  -  CAST IRON FR #267; split install vs code children under the digest.
 - Dual-stamp digest issues with both `digest` and `fr-digest`  -  CAST IRON FR #253; use **`fr-digest` only**.
+- File a digest whose Children list is prose bullets, or whose children omit `Depends-on: #<digest>`  -  CAST IRON digest linkage; run `python tools/check_fr_digest_linkage.py`.
 - Leave Plan **docs** PRs open for CI / MRB / operator merge, or use `--auto` and wait  -  CAST IRON FR #252; merge all docs PRs same turn with `--admin` when needed (non-docs keep normal CI + MRB).
 - Put `hold` on **dependent** issues
  (implementation FRs or nested/phase digests) when they already `Depends-on: #<parent-digest>`  -  CAST IRON operator 2026-11-25 / VIS-G5; **only the parent digest** gets `hold`; Depends-on blocks Jeeves dispatch. Run `check_fr_digest_no_double_park.py`.

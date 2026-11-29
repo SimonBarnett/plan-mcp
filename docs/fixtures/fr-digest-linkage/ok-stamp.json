@@ -1,0 +1,13 @@
+{
+  "digest": {
+    "number": 200,
+    "labels": ["feature-request", "fr-digest", "hold"],
+    "body_file": "ok-digest.body.md"
+  },
+  "children": [
+    {
+      "number": 201,
+      "body_file": "ok-child.body.md"
+    }
+  ]
+}
