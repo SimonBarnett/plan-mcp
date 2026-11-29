@@ -9,6 +9,8 @@ description: >
   installing the full agentic_build pack. Use when creating a new product
   repo, repo intake, TipForm Plan->Grok/Cursor, parking or dispatching a
   feature request, big picture, full scope, or /visionary.
+  Before chaining Depends-on or filing the digest chart, load
+  plan-queue-gantt.
 ---
 
 # Visionary (new product and feature requests)
@@ -94,6 +96,16 @@ Poetry is not a target. If you cannot score it later, it is UNKNOWN.
 > prose with no CI check or command; implement PR lands without the
 > named CI evidence (MRB treats missing CI as FAIL). Digest parents are
 > go-gates only and do not need product CI Testable rows.
+
+### Queue GANTT (before the filing turn)
+
+Load **plan-queue-gantt** before you chain `Depends-on` or file the
+digest. Many seats pull one queue and each seat gets one issue. One bar
+is one job. An arrow exists only when the later bar cannot be tested
+until the earlier issue is closed. Parallel bars depend on the digest
+(and any shared predecessor) only. "Prior-slice" below means that real
+predecessor, not "the FR filed just before this one". File every bar in
+the approved turn. This skill still owns the stamps.
 
 ### New product
 

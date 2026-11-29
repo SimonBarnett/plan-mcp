@@ -1,0 +1,8 @@
+{
+  "name": "plan-queue-gantt",
+  "title": "plan queue gantt",
+  "description": "Shape digests and FRs as a GANTT before filing so many Bob seats can work in parallel. Use when creating FRs, an fr-digest, Depends-on lines, or when a Plan seat is about to chain every slice. Stamps and file-all stay in visionary. /plan-qu",
+  "version": "1.0.0",
+  "topic": "plan",
+  "source": ".grok/skills/plan-queue-gantt/SKILL.md"
+}
