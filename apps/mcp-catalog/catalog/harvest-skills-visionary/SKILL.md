@@ -175,4 +175,6 @@ locally when they can.
 - When the user says a check is part of the built exe, do not plan a sidecar script or a Windows scheduled task.
 <!-- harvest-tip:intake-in_ens_17968cabe3d6 -->
 - When the operator revises product shape off a named host, delete that host from LOCKED before gh repo create.
+<!-- harvest-tip:intake-in_ens_8544eed1c3d8 -->
+- When the install worktree cannot lock .git, shallow-clone the product repo into %TEMP% and commit the docs park from there.
 <!-- harvest-lessons-eof -->
