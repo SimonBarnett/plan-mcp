@@ -154,6 +154,7 @@ locally when they can.
 - VIS-02 settings flags land as apps/plan_agent CLI before VIS-01 wraps PlanAgent.exe; measure help/dry-run shows --model/--context/--effort
 - VIS-09 bob-ear vendor contract: ship docs/vendor-contract-bob-ear.md with MSI/exe URLs, plan-v* scheme, and docs/vendor/*.json twin for BOB-44/49
 - A Plan seat start is not loaded until list_catalog and get_skill both return from https://plan.ntsa.uk/mcp.
+- A Plan seat loads skills only from that MCP. If the catalog is down, stop; do not read a local clone. One start card: new product or FR digest. Suggest repos only after an FR digest. Further cards wait until the operator types the brief.
 - VIS-08: expose PlanAgent.msi on plan.ntsa.uk HTML (home + /downloads) via lib/downloads.ts; asset publish is VIS-07
 - The Plan standalone MSI is tools/out/PlanAgent.msi from tools/build_plan_agent_msi.py. Do not commit the built MSI.
 - When a stacked Plan CLI PR conflicts on cli.py after the parent merged, keep both the settings flags and the fuel-empty quit.

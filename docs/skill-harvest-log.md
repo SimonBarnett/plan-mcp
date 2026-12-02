@@ -1,5 +1,13 @@
 # Skill harvest log
 
+## 2026-12-02 - Plan seat opens from the MCP
+
+- Load visionary with list_catalog and get_skill on https://plan.ntsa.uk/mcp.
+- If the catalog is down, stop. Do not read a local clone.
+- One start card: new product or FR digest. Suggest repos only after an FR digest.
+- Further cards wait until the operator types the brief.
+- Intake `in_46f13e3565fe4c9b`. Digest #300, children #301 and #302.
+
 ## 2026-11-29 - digest linkage
 
 - Run `python tools/check_fr_digest_linkage.py` before claiming a digest park.
