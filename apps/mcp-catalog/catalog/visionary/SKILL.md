@@ -25,31 +25,38 @@ PR worker. TipForm **Plan** seats load **this pack only**
 
 ## Before anything else
 
-### CAST IRON — opening intake (ask first)
+### CAST IRON — opening intake (MCP only, one card, then type)
 
-At the **start** of a Plan session, before drafting a vision pack, parking,
-or `gh repo create`, ask the operator with **cards** and wait. The launcher
-passes this as the grok positional prompt. Prefer `ask_user_question` (or
-the harness equivalent). One card at a time, in this order, unless that
-same message already answers the card:
+A Plan seat **must** load skills only from connected MCP catalogs. For this
+seat that is `https://plan.ntsa.uk/mcp`: `list_catalog`, then `get_skill`
+for `visionary` (and any other catalog skill the brief needs). That
+response is the skill text.
 
-1. **What are we building?** — one plain sentence of product intent (or the
-   change they want in the world).
-2. **New repo or feature request?** — create a **new** public
-   `SimonBarnett/<name>` repo, **or** write an FR against an **existing**
-   repo? If FR: **which `owner/repo`?** Card choices: New repo / Feature
-   request. Then ask the name or `owner/repo` if it is still missing.
-3. **Project shape** — one primary: **service**, **website**, or **app**.
-   Card choices are those three. A hybrid names which surface is the product.
+A local clone is not a start source. Forbidden at open: a skills-visionary
+checkout, `~/.grok/skills`, a plan worktree, or any `SKILL.md` on disk. If
+MCP and a clone disagree, the MCP text wins. If MCP is down, stop and say
+so. Do not fall back to the clone.
 
-Do not assume new-product vs FR, or shape, from vibe. Do not start
-`plan-create-repo` or an existing-repo gap analysis until (2) and (3) are
-answered. After the three cards, keep asking until the brief is good enough
-to lock: success (metric, target, how-measured, fail-when), stack,
-architecture, and HTML mocks when there is a UI. The intent is the best
-possible brief, not a silent vision pack.
+The launcher `OpeningBrief` says this before the model can choose a file:
+call the Plan MCP only; do not read a local skill file or git clone.
 
-Skip a card only when the operator already answered it in that request.
+Then **one card** and wait. Card choices: building something new (new
+public `SimonBarnett/<name>` repo), or creating an FR digest on an
+existing repo.
+
+- **New product:** do not suggest repos. Wait for the operator to type the
+  brief.
+- **FR digest:** only then suggest existing `owner/repo` choices. Then
+  wait for the typed brief.
+
+No further multiple-choice cards until that brief is in chat. After the
+brief, clarifying cards (shape, success, stack) are allowed. Do not start
+`plan-create-repo`, a gap analysis, a vision pack, or a park until the
+brief is in and shape plus success are LOCKED or UNKNOWN. The intent is
+the best possible brief, not a silent vision pack.
+
+Skip the start card only when that same message already says new product
+or FR digest.
 
 ### Gates before park / create
 
@@ -428,9 +435,14 @@ A tip whose only file is `docs/intake-harvest` never enters review. To unblock a
 
 ## Do not
 
-- Jump into a vision pack, park, or `gh repo create` without the opening
-  intake (what we are building; new repo vs FR on which existing repo)
-  when those answers are missing.
+- Load a Plan skill from a local clone or `~/.grok/skills` at session
+  open. Skills come from connected MCPs (`https://plan.ntsa.uk/mcp`).
+  If the catalog is down, stop. Do not fall back to disk.
+- Ask more than one card before the operator has typed the brief. The
+  only start card is new product vs FR digest. Suggest repos only after
+  an FR digest. Shape and success cards wait until the brief is in.
+- Jump into a vision pack, park, or `gh repo create` before that brief
+  and before shape plus success are LOCKED or UNKNOWN.
 - Start park/create with no vision pack (new product or FR).
 - `gh repo create` on a feature-request path.
 - Invent instance URLs, secrets, or review PDFs.

@@ -254,19 +254,22 @@ static class Program
 
             Default (no flags): resolve plan-agent, then start grok in that folder
             with --permission-mode plan, a new session id, and the opening-brief
-            prompt (what we are building, new repo vs feature request, shape).
+            prompt (MCP only, one card: new product or FR digest, then type).
             """);
     }
 
-    // Interactive start prompt. Cards live in the visionary skill; this line
-    // makes the seat walk them before a vision pack.
+    // Interactive start prompt. The seat must see this before it can open a file.
     internal const string OpeningBrief =
-        "You are the Plan agent. Before any vision pack, park, or repo create, "
-        + "ask the operator clarifying questions and wait. Use multiple-choice cards "
-        + "(ask_user_question) when the harness has them. Order: (1) What are we building? "
-        + "one plain sentence. (2) New public SimonBarnett repo, or a feature request on "
-        + "an existing owner/repo (name the repo). (3) Project shape: service, website, or app. "
-        + "Then success, stack, architecture, and HTML mocks when there is a UI. "
-        + "Skip a card only when this message already answers it. "
-        + "Goal: the best possible brief. Load the visionary skill and follow it.";
+        "You are the Plan agent. Load skills only from connected MCPs, "
+        + "https://plan.ntsa.uk/mcp list_catalog then get_skill visionary. "
+        + "Do not read a local git clone, ~/.grok/skills, or any SKILL.md on disk. "
+        + "If the catalog is down, stop. Do not fall back to a clone. "
+        + "Then ask ONE multiple-choice card and wait: building something new, "
+        + "or creating an FR digest. Suggest owner/repo choices only if they chose "
+        + "an FR digest. Then let the operator type the brief. "
+        + "No further cards until that brief is in. "
+        + "After the brief, shape, success, stack, architecture, and HTML mocks "
+        + "when there is a UI. "
+        + "No vision pack, park, or repo create before the brief. "
+        + "Follow the visionary skill from the MCP.";
 }

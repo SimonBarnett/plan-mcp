@@ -46,8 +46,9 @@ def test_fr153_program_flags():
         ".grok",
         "skills",
         "OpeningBrief",
-        "ask_user_question",
-        "Project shape",
+        "plan.ntsa.uk/mcp",
+        "FR digest",
+        "Do not read a local git clone",
     ):
         assert needle in prog, f"Program.cs missing {needle}"
 
