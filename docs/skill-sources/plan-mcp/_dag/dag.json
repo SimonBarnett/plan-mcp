@@ -48,7 +48,7 @@
       "title": "harvest skills visionary",
       "path": "apps/mcp-catalog/catalog/harvest-skills-visionary/SKILL.md",
       "topic": "harvest",
-      "summary": "Promote visionary playbooks into SimonBarnett/plan-mcp .grok/skills on GitHub. Use when the visionary intake procedure changes, or the user says harvest visionary, harvest plan-mcp, or /harvest-skills",
+      "summary": "CAST IRON: /harvest files issues, feature requests, skills, and tools through Bob intake for SimonBarnett/plan-mcp. When other agent MCPs are loaded, /harvest also runs each of their harvest skills. U",
       "triggers": [
         "harvest skills visionary",
         "harvest-skills-visionary"
