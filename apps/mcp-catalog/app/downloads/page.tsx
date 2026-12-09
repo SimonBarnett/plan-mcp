@@ -7,7 +7,7 @@ import {
 export const runtime = 'nodejs';
 export const dynamic = 'force-static';
 
-/** VIS-08: plan.ntsa.uk/downloads links PlanAgent.msi */
+/** VIS-08: plan-mcp.ntsa.uk/downloads links PlanAgent.msi */
 export default function DownloadsPage() {
   return (
     <>

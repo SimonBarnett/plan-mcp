@@ -8,7 +8,7 @@ const TOOLS = [
   {
     name: 'list_catalog',
     description:
-      'List Plan Agent skills published on plan.ntsa.uk. Folders under catalog/ with meta.json register skills. No secrets; markdown only.',
+      'List Plan Agent skills published on plan-mcp.ntsa.uk. Folders under catalog/ with meta.json register skills. No secrets; markdown only.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
   },
   {

@@ -1,6 +1,6 @@
 # Feature request: Harvest / skill-harvest-log for Depends-on
 
-**Repo:** SimonBarnett/skills-visionary
+**Repo:** SimonBarnett/plan-mcp
 **ID:** VIS-D5
 **Date:** 2026-11-21
 **Theme:** Depends-on preconditions: Plan stamps + Jeeves skip-until-closed
@@ -32,7 +32,7 @@ LOCKED
 
 ## Stack
 
-Existing SimonBarnett/skills-visionary stack (public GitHub, no new SaaS).
+Existing SimonBarnett/plan-mcp stack (public GitHub, no new SaaS).
 
 Why: smallest shippable FR.
 

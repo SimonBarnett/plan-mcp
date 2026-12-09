@@ -31,7 +31,7 @@ export default function Home() {
           </li>
           <li>App created as static WEB instead of WEB_COMPUTE</li>
           <li>
-            Custom domain <code>plan.ntsa.uk</code> not attached yet (tell Slab)
+            Custom domain <code>plan-mcp.ntsa.uk</code> not attached yet (tell Slab)
           </li>
         </ul>
         <pre>{`npm run build   # must exit 0
@@ -98,13 +98,13 @@ npm run smoke   # local MCP`}</pre>
       <h2>Also</h2>
       <ul>
         <li>
-          <a href="https://github.com/SimonBarnett/skills-visionary">GitHub: skills-visionary</a>
+          <a href="https://github.com/SimonBarnett/plan-mcp">GitHub: skills-visionary</a>
         </li>
         <li>
           <a href="https://bob.ntsa.uk">bob.ntsa.uk</a>
         </li>
         <li>
-          <a href="https://mcp.ntsa.uk">Sibling: Priority catalog mcp.ntsa.uk</a>
+          <a href="https://priority-mcp.ntsa.uk">Sibling: Priority catalog priority-mcp.ntsa.uk</a>
         </li>
       </ul>
     </>

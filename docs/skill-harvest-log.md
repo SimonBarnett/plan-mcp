@@ -2,7 +2,7 @@
 
 ## 2026-12-02 - Plan seat opens from the MCP
 
-- Load visionary with list_catalog and get_skill on https://plan.ntsa.uk/mcp.
+- Load visionary with list_catalog and get_skill on https://plan-mcp.ntsa.uk/mcp.
 - If the catalog is down, stop. Do not read a local clone.
 - One start card: new product or FR digest. Suggest repos only after an FR digest.
 - Further cards wait until the operator types the brief.
@@ -76,12 +76,12 @@
 - Never one omnibus issue. Keep a draft-code to issue-number map in the plan folder.
 - Home skill and catalog mirror: `.grok/skills/visionary/SKILL.md`.
 
-## 2026-11-20 - FR #83 / #82 plan.ntsa.uk landing + MCP scaffold
+## 2026-11-20 - FR #83 / #82 plan-mcp.ntsa.uk landing + MCP scaffold
 
 - Next.js 14 App Router under `apps/mcp-catalog`: `GET /` landing
   (plan-home / empty / error) and `POST /mcp` `list_catalog` /
   `get_skill` (protocol 2024-11-05).
-- Public MCP URL `https://plan.ntsa.uk/mcp`; links to bob.ntsa.uk + GitHub.
+- Public MCP URL `https://plan-mcp.ntsa.uk/mcp`; links to bob.ntsa.uk + GitHub.
 
 ## 2026-11-20 - FR #81 skill DAG + catalog mirrors
 
@@ -101,7 +101,7 @@
 
 ## 2026-09-23 - repo intake
 
-New public repo SimonBarnett/skills-visionary. Vision pack + HTML
+New public repo SimonBarnett/plan-mcp. Vision pack + HTML
 mocks + harvest skill as foundation. Home: `visionary`.
 
 ## 2026-09-23 - visionary on feature requests (#2)
@@ -113,7 +113,7 @@ and `bob-spec-intake` Feature request step (CAST IRON).
 ## 2026-09-24 - foundation honesty box
 
 Added `.grok/skills/harvest-agent-skills/SKILL.md`. Home:
-`https://github.com/SimonBarnett/skills-visionary`. Report
+`https://github.com/SimonBarnett/plan-mcp`. Report
 repeatable playbooks and gaps back here as a PR, or a `harvest:`
 issue if the PR cannot be opened.
 
@@ -194,17 +194,17 @@ documents the preflight.
 ## 2026-11-20 - FR #42 plan CAST IRON cites skills-visionary
 
 `plan-git-from-plan` CAST IRON Report/Harvest examples use
-`-Repo SimonBarnett/skills-visionary`; regression test pins plan-* skills.
+`-Repo SimonBarnett/plan-mcp`; regression test pins plan-* skills.
 
 ## 2026-11-20 - FR #61 / #63 explicit -Repo skills-visionary
 
-Plan how-to-plan harvests with explicit `-Repo SimonBarnett/skills-visionary`
+Plan how-to-plan harvests with explicit `-Repo SimonBarnett/plan-mcp`
 must stay on this honesty box when Summary/Lesson mention tipform / bob-worker /
 tray cues. Documented in `harvest-skills-visionary`; durable script fix in
 bobiverse `Invoke-BobiverseHarvest.ps1` (FR #3318 keep path). Twin #63 closed
 with this PR. Wrong-book bobiverse tips #6140 / #6155 already CLOSED/MOVED.
 
-## 2026-11-20 - FR #84 Amplify deploy contract for plan.ntsa.uk
+## 2026-11-20 - FR #84 Amplify deploy contract for plan-mcp.ntsa.uk
 
 - Root amplify.yml: monorepo appRoot: apps/mcp-catalog,
   nvm use 20,
@@ -214,7 +214,7 @@ with this PR. Wrong-book bobiverse tips #6140 / #6155 already CLOSED/MOVED.
 - Contract test: apps/mcp-catalog/tests/amplify-hosting.test.mjs.
 
 
-## 2026-11-20 - FR #86 smoke:live against plan.ntsa.uk
+## 2026-11-20 - FR #86 smoke:live against plan-mcp.ntsa.uk
 
 - apps/mcp-catalog/scripts/smoke-mcp-live.mjs +
   npm run smoke:live (GET /, GET/POST /mcp, list_catalog non-empty).
@@ -225,7 +225,7 @@ with this PR. Wrong-book bobiverse tips #6140 / #6155 already CLOSED/MOVED.
 ## 2026-11-20 - FR #77 human-readable README
 
 Rewrote root README for humans: plain overview, skills table with when-to-use,
-Bob URLs on `bob.ntsa.uk`, upcoming `plan.ntsa.uk` / `/mcp`, kept xcopy
+Bob URLs on `bob.ntsa.uk`, upcoming `plan-mcp.ntsa.uk` / `/mcp`, kept xcopy
 install and vision-pack validator command. Tools still on old host tracked as #99.
 
 ## 2026-11-21 - FR #113 skill-harvest-log Amplify spelling repair
@@ -235,10 +235,10 @@ leading letters. Pin test forbids those corruptions and requires
 amplify.yml / appRoot / nvm / npm / apps/ / tests/ literals.
 ## 2026-11-21 - plan-mcp-setup + anti-omnibus multi-repo park lessons
 
-- New skill `.grok/skills/plan-mcp-setup`: `grok mcp add --transport http plan https://plan.ntsa.uk/mcp`, doctor, session reload for `plan__*` tools.
-- README: plan.ntsa.uk marked Live (was Upcoming); skills table includes plan-mcp-setup.
+- New skill `.grok/skills/plan-mcp-setup`: `grok mcp add --transport http plan https://plan-mcp.ntsa.uk/mcp`, doctor, session reload for `plan__*` tools.
+- README: plan-mcp.ntsa.uk marked Live (was Upcoming); skills table includes plan-mcp-setup.
 - harvest-skills-visionary + visionary: multi-repo one-issue-per-row park, validate how-measured observables, Plan product vs bobiverse tray split.
-- Evidence: session parked VIS-01..09 / BOB / PRI indexes; MCP doctor 2 tools on plan.ntsa.uk.
+- Evidence: session parked VIS-01..09 / BOB / PRI indexes; MCP doctor 2 tools on plan-mcp.ntsa.uk.
 
 ## 2026-11-21 - park-only issue body vs dispatch (bobiverse#8707)
 

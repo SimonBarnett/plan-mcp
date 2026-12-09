@@ -12,7 +12,7 @@
   "children": [
     {
       "id": "fr-e",
-      "repo": "SimonBarnett/skills-visionary",
+      "repo": "SimonBarnett/plan-mcp",
       "number": 243,
       "title": "Plan nested",
       "depends_on": "SimonBarnett/bobiverse#9856",
@@ -20,11 +20,11 @@
     },
     {
       "id": "fr-f",
-      "repo": "SimonBarnett/skills-visionary",
+      "repo": "SimonBarnett/plan-mcp",
       "number": 244,
       "title": "Cross-repo park forced after E",
-      "depends_on": "SimonBarnett/bobiverse#9856, SimonBarnett/skills-visionary#243",
-      "body": "Depends-on: SimonBarnett/bobiverse#9856, SimonBarnett/skills-visionary#243\n"
+      "depends_on": "SimonBarnett/bobiverse#9856, SimonBarnett/plan-mcp#243",
+      "body": "Depends-on: SimonBarnett/bobiverse#9856, SimonBarnett/plan-mcp#243\n"
     }
   ]
 }

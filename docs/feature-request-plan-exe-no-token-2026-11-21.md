@@ -1,6 +1,6 @@
 # Feature request: Plan exe: no-token dialog + quit
 
-**Repo:** `SimonBarnett/skills-visionary`  
+**Repo:** `SimonBarnett/plan-mcp`  
 **ID:** `VIS-03`  
 **Phase:** `P4`  
 **Date:** 2026-11-21  
@@ -28,13 +28,13 @@ LOCKED
 
 Primary: app
 
-Hybrid note: anti-omnibus slice of theme `Bob ear systray Agents/Workers/Weights + models webhook`; reuse existing SimonBarnett/skills-visionary product surface.
+Hybrid note: anti-omnibus slice of theme `Bob ear systray Agents/Workers/Weights + models webhook`; reuse existing SimonBarnett/plan-mcp product surface.
 
 LOCKED
 
 ## Stack
 
-Default: existing SimonBarnett/skills-visionary stack (Windows fleet, public GitHub, bob intake). This slice does not invent SaaS hosts or secrets.
+Default: existing SimonBarnett/plan-mcp stack (Windows fleet, public GitHub, bob intake). This slice does not invent SaaS hosts or secrets.
 
 Why: smallest shippable FR for anti-omnibus park.
 
@@ -45,7 +45,7 @@ LOCKED
 ## Architecture
 
 ```
-theme brief -> VIS-03 slice -> SimonBarnett/skills-visionary change surface
+theme brief -> VIS-03 slice -> SimonBarnett/plan-mcp change surface
 depends: VIS-01
 ```
 

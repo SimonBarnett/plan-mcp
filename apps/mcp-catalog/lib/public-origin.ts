@@ -1,5 +1,5 @@
-const DEFAULT_ORIGIN = 'https://plan.ntsa.uk';
-const EXACT_HOSTS = new Set(['plan.ntsa.uk']);
+const DEFAULT_ORIGIN = 'https://plan-mcp.ntsa.uk';
+const EXACT_HOSTS = new Set(['plan-mcp.ntsa.uk', 'plan.ntsa.uk']);
 
 function firstToken(value: string | null | undefined): string {
   return (value || '').split(',')[0].trim();

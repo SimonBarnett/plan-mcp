@@ -21,7 +21,7 @@
     },
     {
       "id": "fr-e",
-      "repo": "SimonBarnett/skills-visionary",
+      "repo": "SimonBarnett/plan-mcp",
       "number": 243,
       "title": "Plan nested digests",
       "depends_on": "SimonBarnett/bobiverse#9856",

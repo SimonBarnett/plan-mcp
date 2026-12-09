@@ -1,6 +1,6 @@
 /**
- * Live hosting smoke against plan.ntsa.uk (FR-I).
- * Default origin: https://plan.ntsa.uk  Override: SMOKE_MCP_ORIGIN
+ * Live hosting smoke against plan-mcp.ntsa.uk (FR-I).
+ * Default origin: https://plan-mcp.ntsa.uk  Override: SMOKE_MCP_ORIGIN
  *
  * Usage (from apps/mcp-catalog):
  *   npm run smoke:live
@@ -11,7 +11,7 @@
  */
 import assert from 'node:assert/strict';
 
-const origin = String(process.env.SMOKE_MCP_ORIGIN || 'https://plan.ntsa.uk').replace(
+const origin = String(process.env.SMOKE_MCP_ORIGIN || 'https://plan-mcp.ntsa.uk').replace(
   /\/$/,
   '',
 );

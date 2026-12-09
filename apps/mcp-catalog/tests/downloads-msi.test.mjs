@@ -1,5 +1,5 @@
 /**
- * VIS-08 / FR #140: plan.ntsa.uk landing + downloads page link PlanAgent.msi.
+ * VIS-08 / FR #140: plan-mcp.ntsa.uk landing + downloads page link PlanAgent.msi.
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = path.resolve(appRoot, '..', '..');
 const MSI =
-  'https://github.com/SimonBarnett/skills-visionary/releases/latest/download/PlanAgent.msi';
+  'https://github.com/SimonBarnett/plan-mcp/releases/latest/download/PlanAgent.msi';
 
 test('lib/downloads exports PlanAgent.msi href', () => {
   const src = fs.readFileSync(path.join(appRoot, 'lib', 'downloads.ts'), 'utf8');
