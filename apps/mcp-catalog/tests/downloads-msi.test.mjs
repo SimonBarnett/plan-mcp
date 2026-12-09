@@ -23,7 +23,7 @@ test('landing page exposes MSI download link', () => {
   assert.match(page, /Downloads/);
   assert.match(page, /PlanAgent\.msi/);
   assert.match(page, /PLAN_AGENT_MSI_HREF|releases\/latest\/download\/PlanAgent\.msi/);
-  assert.match(page, /href=\"\/downloads\"|href=\{\s*[\"']\/downloads[\"']\s*\}|\"\/downloads\"/);
+  assert.match(page, /https:\/\/bob\.ntsa\.uk\/downloads/);
 });
 
 test('downloads page links MSI', () => {
