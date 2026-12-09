@@ -96,7 +96,7 @@ From a product repo, invoke the script from a checkout of this pack;
 keep `docs/vision.md` and `--mocks-dir` relative to the product repo:
 
 ```text
-python /path/to/skills-visionary/tools/validate-vision-pack.py docs/vision.md --mocks-dir docs/mocks
+python /path/to/plan-mcp/tools/validate-vision-pack.py docs/vision.md --mocks-dir docs/mocks
 ```
 
 CI: `.github/workflows/vision-pack.yml`.

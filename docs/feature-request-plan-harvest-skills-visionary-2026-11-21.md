@@ -1,4 +1,4 @@
-# Feature request: Plan harvest → skills-visionary via bob intake
+# Feature request: Plan harvest → plan-mcp via bob intake
 
 **Repo:** `SimonBarnett/plan-mcp`  
 **ID:** `VIS-05`  
@@ -12,7 +12,7 @@
 
 ## Objective
 
-Deliver exactly one acceptance slice: **Plan harvest → skills-visionary via bob intake**.
+Deliver exactly one acceptance slice: **Plan harvest → plan-mcp via bob intake**.
 
 LOCKED
 
@@ -20,7 +20,7 @@ LOCKED
 
 | id | metric | target | how measured | fail-when |
 |----|--------|--------|--------------|-----------|
-| S1 | Harvest → skills-visionary | Intake path enforced | AGENTS/skill cites SimonBarnett/plan-mcp | Harvest to bobiverse for how-to-plan |
+| S1 | Harvest → plan-mcp | Intake path enforced | AGENTS/skill cites SimonBarnett/plan-mcp | Harvest to bobiverse for how-to-plan |
 
 LOCKED
 

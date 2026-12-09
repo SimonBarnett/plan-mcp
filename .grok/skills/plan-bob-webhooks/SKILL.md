@@ -90,7 +90,7 @@ python tools/bob_git_hook.py SimonBarnett/<name> --replay-missed
 
 ## Secret handling
 
-Fleet hooks (agentic_build, agentic_irc, AgentMonitor, skills-visionary)
+Fleet hooks (agentic_build, agentic_irc, AgentMonitor, plan-mcp)
 carry **no** webhook secret; the `/bob/v1/git` receiver does not check
 HMAC. Match that. `--secret-file <path>` exists only for a future signed
 receiver. The value is read from the file and never printed. Never type
@@ -234,7 +234,7 @@ GitHub cannot infer the head.
 How-to-plan harvest / intake examples use `-Repo SimonBarnett/plan-mcp`.
 Do not cite `-Repo SimonBarnett/bobiverse` for Plan playbooks (fleet tooling only).
 
-**Plan-seat sync:** after a skills-visionary harvest merges, copy tip
+**Plan-seat sync:** after a plan-mcp harvest merges, copy tip
 `.grok/skills/*` onto `<ai root>\bob\plan\.grok\skills\` (include
 `plan-mcp-setup` when missing). Never promote a stale seat copy that
 still shows honesty-box `-Repo SimonBarnett/bobiverse` for Plan process

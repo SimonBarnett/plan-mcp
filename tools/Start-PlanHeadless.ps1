@@ -1,5 +1,5 @@
 # FR #24: document a headless Plan launch. Does not invent agent flags beyond
-# the skills-visionary Plan seat pattern. Temp cwd only; never D:\ai live trees.
+# the plan-mcp Plan seat pattern. Temp cwd only; never D:\ai live trees.
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Prompt,
@@ -7,7 +7,7 @@ param(
     [string]$OutLog = '',
     [int]$MaxTurns = 40,
     [string]$LeaderSocket = '',
-    [string]$Rules = 'Follow skills-visionary Plan seats. How-to-plan only in harvest.'
+    [string]$Rules = 'Follow plan-mcp Plan seats. How-to-plan only in harvest.'
 )
 $ErrorActionPreference = 'Stop'
 if (-not $OutLog) {

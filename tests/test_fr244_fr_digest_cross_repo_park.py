@@ -141,7 +141,7 @@ def test_fr244_fixture_pack_shapes():
     assert parallel["digest"]["repo"] == "SimonBarnett/bobiverse"
     assert any(
         "/" in str(c.get("repo") or "")
-        and "skills-visionary" in str(c.get("repo"))
+        and "plan-mcp" in str(c.get("repo"))
         for c in parallel["children"]
     )
     body = _text(FIXTURE / "digest-body-parallel.md")

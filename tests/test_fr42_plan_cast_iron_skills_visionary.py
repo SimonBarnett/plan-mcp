@@ -1,4 +1,4 @@
-"""FR #42: plan-* CAST IRON harvest examples must cite skills-visionary, not bobiverse."""
+"""FR #42: plan-* CAST IRON harvest examples must cite plan-mcp, not bobiverse."""
 from __future__ import annotations
 
 import re

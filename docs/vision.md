@@ -1,4 +1,4 @@
-# Vision: skills-visionary
+# Vision: plan-mcp
 
 Skill: `visionary`. Product vision for this repo.
 

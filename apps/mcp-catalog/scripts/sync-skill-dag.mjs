@@ -1,5 +1,5 @@
 /**
- * FR #81: copy docs/skill-sources/skills-visionary/_dag into apps/mcp-catalog/data.
+ * FR #81: copy docs/skill-sources/plan-mcp/_dag into apps/mcp-catalog/data.
  * Pattern: SimonBarnett/priority-mcp v2/apps/mcp-catalog/scripts/sync-skill-dag.mjs
  */
 import fs from 'node:fs';
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = path.resolve(appRoot, '..', '..');
-const srcDir = path.join(repoRoot, 'docs', 'skill-sources', 'skills-visionary', '_dag');
+const srcDir = path.join(repoRoot, 'docs', 'skill-sources', 'plan-mcp', '_dag');
 const destDir = path.join(appRoot, 'data');
 
 function fail(msg) {

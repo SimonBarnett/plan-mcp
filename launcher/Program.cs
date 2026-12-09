@@ -238,7 +238,7 @@ static class Program
     static void Help()
     {
         Console.WriteLine("""
-            PlanAgent.exe - Plan agent launcher (skills-visionary FR #153)
+            PlanAgent.exe - Plan agent launcher (plan-mcp FR #153)
 
             Usage:
               PlanAgent.exe [--root <dir>] [--smoke] [--dry-run]

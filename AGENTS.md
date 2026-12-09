@@ -1,4 +1,4 @@
-# AGENTS - Plan Agent / skills-visionary
+# AGENTS - Plan Agent / plan-mcp
 
 Repo: `SimonBarnett/plan-mcp` (plan-mcp.ntsa.uk).
 
@@ -12,7 +12,7 @@ Repo: `SimonBarnett/plan-mcp` (plan-mcp.ntsa.uk).
 >    then `Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Flush`
 > 4. Never put a token, password, key, or private hostname in a filing or skill.
 
-## VIS-05 / CAST IRON: harvest home is skills-visionary
+## VIS-05 / CAST IRON: harvest home is plan-mcp
 
 How-to-plan and Plan-seat process lessons **always** use
 `-Repo SimonBarnett/plan-mcp` (skill book `harvest-skills-visionary`).
@@ -20,7 +20,7 @@ How-to-plan and Plan-seat process lessons **always** use
 **Never** harvest how-to-plan to `SimonBarnett/bobiverse`. Bobiverse is only
 for fleet tooling (worker, Jeeves, tray, intake plumbing). If a tip lands on
 bobiverse with Plan how-to-plan content: close it MOVED citing the
-skills-visionary tip (or re-file here); never leave both open.
+plan-mcp tip (or re-file here); never leave both open.
 
 Intake-only for skill and tool changes (FR-K / #87): no `gh` login on a
 Plan seat. File them with Bob intake on `SimonBarnett/plan-mcp`.

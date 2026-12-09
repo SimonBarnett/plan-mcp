@@ -26,7 +26,7 @@ description: >
 >    then `..\scripts\Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Flush` to resend anything that was queued while offline.
 > 4. Never put a token, password, SASL/NickServ secret, key or private hostname in a filing, a skill or a log.
 
-TipForm **Plan** seats load **skills-visionary only**. This skill is the
+TipForm **Plan** seats load **plan-mcp only**. This skill is the
 self-contained bridge that used to live inside `agentic_build`
 `bob-spec-intake` (create + webhook + Cursor app). Fleet build/IRC jobs
 stay in their packs; Plan does not install them.
@@ -158,7 +158,7 @@ For headless runs use a **temp working folder** (never the live `D:\ai`
 trees), for example:
 
 ```text
-agent.exe -p "<prompt>" --cwd <skills-visionary clone> --always-approve --max-turns N --output-format streaming-messages-json --leader-socket ~/.grok/leader-<name>.sock --rules "<plan rules>"
+agent.exe -p "<prompt>" --cwd <plan-mcp clone> --always-approve --max-turns N --output-format streaming-messages-json --leader-socket ~/.grok/leader-<name>.sock --rules "<plan rules>"
 ```
 
 Redirect stdout to a file (a pipe owned by a short-lived shell gets

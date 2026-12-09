@@ -32,7 +32,7 @@
 ## 2026-11-23 - Worker skill home + mocks-dir + catalog sync
 
 - Bob worker playbooks (e.g. search-while-writing / external API join)
-  park on the product repo (`bob/.grok/skills`), not skills-visionary;
+  park on the product repo (`bob/.grok/skills`), not plan-mcp;
   Plan still opens `fr-digest` on that park.
 - No-UI / service parks: use `docs/mocks/<slug>/` + `--mocks-dir` when
   sibling `docs/mocks/` lacks home/empty/error.
@@ -85,7 +85,7 @@
 
 ## 2026-11-20 - FR #81 skill DAG + catalog mirrors
 
-- Added `docs/skill-sources/skills-visionary/_dag` and
+- Added `docs/skill-sources/plan-mcp/_dag` and
   `apps/mcp-catalog` sync/check scripts (priority-mcp pattern).
 - `.grok/skills` remains source of truth; catalog/ mirrors meta+SKILL.
 - CI job `mcp-catalog-dag` runs `npm run build` + `npm test`.
@@ -191,12 +191,12 @@ seed-FR ordering and live-queue warning; harvest without gh via intake.
 2xx delivery fallback when the local ear nick is broken; Plan skill
 documents the preflight.
 
-## 2026-11-20 - FR #42 plan CAST IRON cites skills-visionary
+## 2026-11-20 - FR #42 plan CAST IRON cites plan-mcp
 
 `plan-git-from-plan` CAST IRON Report/Harvest examples use
 `-Repo SimonBarnett/plan-mcp`; regression test pins plan-* skills.
 
-## 2026-11-20 - FR #61 / #63 explicit -Repo skills-visionary
+## 2026-11-20 - FR #61 / #63 explicit -Repo plan-mcp
 
 Plan how-to-plan harvests with explicit `-Repo SimonBarnett/plan-mcp`
 must stay on this honesty box when Summary/Lesson mention tipform / bob-worker /
@@ -315,7 +315,7 @@ Plan sets `hold` **only** on the **parent** `fr-digest`. Nested/phase digests an
 | Field | Value |
 |---|---|
 | Lesson | Plan merges every docs/skill-doc PR in the same turn with no MRB and no CI wait. Use gh pr merge --squash --admin when branch protection requires checks. Never leave docs PRs on --auto. |
-| Evidence | Operator 2026-11-26 CAST IRON after skills-visionary harvest waited on CI; FR #252 amended. |
+| Evidence | Operator 2026-11-26 CAST IRON after plan-mcp harvest waited on CI; FR #252 amended. |
 | Books | visionary |
 
 ## 2026-11-26 - Digest Children must be in the issue body

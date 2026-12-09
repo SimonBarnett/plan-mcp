@@ -1,4 +1,4 @@
-# Feature request: skills-visionary DAG MCP + plan-mcp.ntsa.uk
+# Feature request: plan-mcp DAG MCP + plan-mcp.ntsa.uk
 
 **Repos:** `SimonBarnett/plan-mcp` (primary), `SimonBarnett/bobiverse` (FR-J front door)  
 **Plan folder:** `C:\ai\bob\plan\work\plan-20261115-112332`  

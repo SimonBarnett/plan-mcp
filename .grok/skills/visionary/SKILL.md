@@ -21,7 +21,7 @@ ticket. Opinionated. Measurable. Refuse to start the build until
 
 High-reasoning / plan-mode only. Do not hand this to a cheap Composer
 PR worker. TipForm **Plan** seats load **this pack only**
-(`skills-visionary`)  -  not the full IRC/build packs.
+(`plan-mcp`)  -  not the full IRC/build packs.
 
 ## Before anything else
 
@@ -32,7 +32,7 @@ seat that is `https://plan-mcp.ntsa.uk/mcp`: `list_catalog`, then `get_skill`
 for `visionary` (and any other catalog skill the brief needs). That
 response is the skill text.
 
-A local clone is not a start source. Forbidden at open: a skills-visionary
+A local clone is not a start source. Forbidden at open: a plan-mcp
 checkout, `~/.grok/skills`, a plan worktree, or any `SKILL.md` on disk. If
 MCP and a clone disagree, the MCP text wins. If MCP is down, stop and say
 so. Do not fall back to the clone.
@@ -334,7 +334,7 @@ the data, never to this skill book. No secrets in exports or commits.
 - **CAST IRON file-all under held digest (operator 2026-11-24 + 2026-11-26):** after approve, same turn file **every nested Digest** and **every child FR** under a held parent `Digest:` (`fr-digest`+`hold`). Anti-omnibus = **small** Goal/Deliverables/Testable FRs for non-frontier seats — **always create all Digests and all FRs**; never defer FRs because the pack is large. Each child: plain `Depends-on: #<digest>` plus prior-slice Depends-on (no token-waste NACK). Cross-repo: `Depends-on: owner/repo#digest`. Patch every Digest Children table the same turn. **Fail-when:** only D0/FR-A filed; Digests without their FRs; “anti-omnibus” used to leave drafts. Unfiled drafts only when operator explicitly says park-as-drafts / file-one. Open with `gh issue create` or intake `-Kind fr`. Do not copy the filed issue map into this skill.
 - Shared theme across several product repos: one issue per acceptance row **per repo**, plus an index markdown that maps IDs to issue URLs after create. Cross-link depends-on. Park-only until the operator says dispatch. Success how-measured must pass `tools/validate-vision-pack.py` (observable path/command); shared `docs/mocks/<slug>/` with `--mocks-dir` when Shape is LOCKED.
 - Plan MCP skills load from `https://plan-mcp.ntsa.uk/mcp` (`plan-mcp-setup`). Plan distributable (exe/MSI/icon) FRs park on `SimonBarnett/plan-mcp`; tray/bob-ear consume FRs park on `SimonBarnett/bobiverse`.
-- **Worker skill vs Plan skill home (CAST IRON):** playbooks that **Bob FR/MRB workers** load at job time (external APIs, shop IRC, search-while-writing) park under the **product** repo skill tree (e.g. `SimonBarnett/bobiverse` → `bob/.grok/skills/…`). Do **not** put those worker skills in `skills-visionary`. Plan seats own vision packs, digests, Depends-on, and how-to-plan harvests only. If the operator says “worker needs X”, file the FR on the worker’s home repo, still with an **`fr-digest`**.
+- **Worker skill vs Plan skill home (CAST IRON):** playbooks that **Bob FR/MRB workers** load at job time (external APIs, shop IRC, search-while-writing) park under the **product** repo skill tree (e.g. `SimonBarnett/bobiverse` → `bob/.grok/skills/…`). Do **not** put those worker skills in `plan-mcp`. Plan seats own vision packs, digests, Depends-on, and how-to-plan harvests only. If the operator says “worker needs X”, file the FR on the worker’s home repo, still with an **`fr-digest`**.
 - **validate-vision-pack mocks on no-UI parks:** Shape LOCKED `service` still runs the mocks gate against sibling `docs/mocks/`. If that folder lacks root `home.html` / `empty.html` / `error.html`, park minimal stubs under `docs/mocks/<slug>/` and pass `--mocks-dir` (stubs may say “no product UI”). Do not skip the park or invent a website shape to dodge mocks.
 - **Catalog mirror after visionary edits:** after changing `.grok/skills/visionary/SKILL.md`, run `python tools/build-skill-dag.py` (and `--check`) in the same harvest PR so `apps/mcp-catalog/catalog/visionary/SKILL.md` and `_dag` stay in sync — otherwise CI `mcp-catalog-dag` fails.
 - **Park vs dispatch on GitHub issue bodies (CAST IRON):** never leave `Park-only` or `Do not bob-job` on a `feature-request` issue after the operator says dispatch. Workers read the issue body and GIVEUP / treat it as non-work. Same turn as dispatch: rewrite every sibling FR body to actionable implement-S1 text (keep vision-pack + index links), clear any failed `bob-build-loop` board under `$env:BOB_BRIDGE_HOME\loops` (often `D:\ai\agentic_irc\loops`, not only `~/.grok\bob-bridge\loops`), then start the loop. Prefer park intent only in the docs index / plan folder, not as a standing veto on the living FR issue.
@@ -453,7 +453,7 @@ A tip whose only file is `docs/intake-harvest` never enters review. To unblock a
 - Split architecture or stack into a second skill (sections of this one).
 - End a turn with new skills or tool changes only in chat/temp/`~/.grok`
   and no Bob intake on `SimonBarnett/plan-mcp`.
-- Open a skills-visionary skill or tool change with `gh pr create` (intake
+- Open a plan-mcp skill or tool change with `gh pr create` (intake
   is the path).
 - File an **omnibus** FR (many independent slices in one issue)  -  CAST
   IRON FR #90; unpaid / non-frontier seats cannot safely carry those.
@@ -479,5 +479,5 @@ A tip whose only file is `docs/intake-harvest` never enters review. To unblock a
 - Park a digest that is **only a child list** (no `## Vision` / docs link / `Kind: fr-digest` or `Digest: true`) or stamp `digest`/`fr-digest`/`hold` on a PR (VIS-G4 / FR #190); or dual-stamp `digest`+`fr-digest` on a digest issue (FR #253) --- run `check_fr_digest_explain_flag.py`.
 - Leave the visionary skill **silent** on the digest go-gate (VIS-G3)  -  Plan seats must see order, `fr-digest`+`hold`, unhold-releases, vs CLOSED Depends-on, and one digest per repo.
 - Put **Bob worker** job playbooks (FR/MRB runtime skills) into
-  `skills-visionary`  -  those belong on the product repo
+  `plan-mcp`  -  those belong on the product repo
   (`bob/.grok/skills` etc.); this pack is Plan how-to-plan only.

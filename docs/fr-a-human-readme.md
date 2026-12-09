@@ -1,4 +1,4 @@
-# FR-A: Human-readable README for skills-visionary
+# FR-A: Human-readable README for plan-mcp
 
 **Repo:** SimonBarnett/plan-mcp  
 **Label:** feature-request  

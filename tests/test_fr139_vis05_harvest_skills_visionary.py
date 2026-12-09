@@ -1,4 +1,4 @@
-"""VIS-05 / FR #139: Plan harvest -> skills-visionary via bob intake.
+"""VIS-05 / FR #139: Plan harvest -> plan-mcp via bob intake.
 
 AGENTS + harvest skills must cite SimonBarnett/plan-mcp.
 Fail when how-to-plan harvest examples target bobiverse.

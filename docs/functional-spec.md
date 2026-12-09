@@ -1,4 +1,4 @@
-# Functional spec: skills-visionary
+# Functional spec: plan-mcp
 
 LOCKED pulled from `docs/vision.md`. Skill pack. Phase 0 is the
 playbook itself.

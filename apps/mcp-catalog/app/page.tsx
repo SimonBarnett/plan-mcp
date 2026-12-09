@@ -98,7 +98,7 @@ npm run smoke   # local MCP`}</pre>
       <h2>Also</h2>
       <ul>
         <li>
-          <a href="https://github.com/SimonBarnett/plan-mcp">GitHub: skills-visionary</a>
+          <a href="https://github.com/SimonBarnett/plan-mcp">GitHub: plan-mcp</a>
         </li>
         <li>
           <a href="https://bob.ntsa.uk">bob.ntsa.uk</a>
