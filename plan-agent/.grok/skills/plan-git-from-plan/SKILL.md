@@ -133,7 +133,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\Grant-CursorGitHubApp.
 
 These playbooks were harvested from `agentic_build` (and webhook URL
 docs shared with `agentic_irc` / bobiverse). Changes land as PRs on
-`SimonBarnett/skills-visionary` via `harvest-skills-visionary`. Do not
+`SimonBarnett/plan-mcp` via `harvest-skills-visionary`. Do not
 leave Plan-only git setup only in `~/.grok/skills`.
 
 ## Do not

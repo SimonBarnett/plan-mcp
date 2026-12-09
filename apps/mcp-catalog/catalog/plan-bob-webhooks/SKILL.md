@@ -16,13 +16,13 @@ description: >
 >    SAME turn. Never leave a finding unfiled, never "note it for later", never skip it because it is small.
 > 2. File with the intake webhook (no secret or login needed; `POST https://bob.ntsa.uk/bob/v1/intake`; offline it is
 >    queued locally and retried):
->    `..\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/skills-visionary -Kind issue -Title "short title" -Body "what / where / evidence / fix"`
+>    `..\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp -Kind issue -Title "short title" -Body "what / where / evidence / fix"`
 >    (`-Kind issue|fr|skill|harvest`; always pass an explicit `-Repo owner/name`).
->    How-to-plan / Plan process lessons use **`-Repo SimonBarnett/skills-visionary`** (FR #42).
+>    How-to-plan / Plan process lessons use **`-Repo SimonBarnett/plan-mcp`** (FR #42).
 >    Use `-Repo SimonBarnett/bobiverse` only for fleet-tooling docs, never for Plan playbooks.
 > 3. BEFORE finishing ANY debugging session run the harvest step:
->    `..\scripts\Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary -Summary "what broke / what fixed it" -Lesson "one learned playbook line"`
->    then `..\scripts\Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary -Flush`.
+>    `..\scripts\Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Summary "what broke / what fixed it" -Lesson "one learned playbook line"`
+>    then `..\scripts\Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Flush`.
 > 4. Never put a token, password, SASL/NickServ secret, key or private hostname in a filing, a skill or a log.
 
 Self-contained harvest from `agentic_build` skills
@@ -231,7 +231,7 @@ GitHub cannot infer the head.
 
 ## FR #42: harvest repo for Plan process
 
-How-to-plan harvest / intake examples use `-Repo SimonBarnett/skills-visionary`.
+How-to-plan harvest / intake examples use `-Repo SimonBarnett/plan-mcp`.
 Do not cite `-Repo SimonBarnett/bobiverse` for Plan playbooks (fleet tooling only).
 
 **Plan-seat sync:** after a skills-visionary harvest merges, copy tip
