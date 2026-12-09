@@ -40,10 +40,10 @@ def test_load_calls_list_catalog_and_get_skill():
             body = {"jsonrpc": "2.0", "id": 3, "result": {"content": [{"type": "text", "text": text}]}}
         return _Resp(json.dumps(body).encode("utf-8"))
 
-    loaded = seat.load_plan_seat_skills("https://plan.ntsa.uk/mcp", opener=opener)
+    loaded = seat.load_plan_seat_skills("https://plan-mcp.ntsa.uk/mcp", opener=opener)
     assert calls == ["initialize", "list_catalog", "get_skill"]
     assert loaded["skill"]["name"] == "visionary"
-    assert "plan.ntsa.uk/mcp" in loaded["url"]
+    assert "plan-mcp.ntsa.uk/mcp" in loaded["url"]
 
 
 if __name__ == "__main__":

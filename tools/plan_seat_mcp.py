@@ -1,4 +1,4 @@
-"""VIS-04: Plan seat loads skills from the plan.ntsa.uk MCP at start.
+"""VIS-04: Plan seat loads skills from the plan-mcp.ntsa.uk MCP at start.
 
 Calls list_catalog then get_skill. No secrets. The URL can be overridden
 for a fake opener in tests.
@@ -9,7 +9,7 @@ import json
 import urllib.request
 from typing import Any, Callable
 
-DEFAULT_URL = "https://plan.ntsa.uk/mcp"
+DEFAULT_URL = "https://plan-mcp.ntsa.uk/mcp"
 
 
 def _post(url: str, payload: dict, opener: Callable | None, timeout: float) -> dict:

@@ -2,20 +2,20 @@
 name: plan-mcp-setup
 description: >
   Connect an MCP client to the public Plan Agent catalog at
-  https://plan.ntsa.uk/mcp. Use when the user says plan MCP, load
-  plan.ntsa.uk, plan__list_catalog, plan__get_skill, or /plan-mcp-setup.
+  https://plan-mcp.ntsa.uk/mcp. Use when the user says plan MCP, load
+  plan-mcp.ntsa.uk, plan__list_catalog, plan__get_skill, or /plan-mcp-setup.
 ---
 
 # Plan MCP setup
 
 Foundation: harvest-skills-visionary -> report back to
-https://github.com/SimonBarnett/skills-visionary.
+https://github.com/SimonBarnett/plan-mcp.
 
-Public catalog (no secrets): **https://plan.ntsa.uk**  
-MCP transport: **https://plan.ntsa.uk/mcp**  
+Public catalog (no secrets): **https://plan-mcp.ntsa.uk**  
+MCP transport: **https://plan-mcp.ntsa.uk/mcp**  
 Tools: `list_catalog`, `get_skill` (DAG-aware).
 
-Sibling pattern: Priority catalog at `https://mcp.ntsa.uk` /
+Sibling pattern: Priority catalog at `https://priority-mcp.ntsa.uk` /
 `priority-mcp-setup`. This skill is Plan-only.
 
 ## When
@@ -26,14 +26,14 @@ or confirming the live catalog after Amplify/DNS changes.
 ## Grok Build (HTTP)
 
 ```powershell
-grok mcp add --transport http plan https://plan.ntsa.uk/mcp
+grok mcp add --transport http plan https://plan-mcp.ntsa.uk/mcp
 grok mcp doctor plan
 grok mcp list
 ```
 
 Expect doctor: handshake OK, **2 tools** discovered. Config lands in
 `~/.grok/config.toml` as `[mcp_servers.plan]` with
-`url = "https://plan.ntsa.uk/mcp"` and `enabled = true`.
+`url = "https://plan-mcp.ntsa.uk/mcp"` and `enabled = true`.
 
 **Session reload:** adding the server mid-session does not always expose
 `plan__list_catalog` / `plan__get_skill` until MCP reconnect or a new
@@ -43,9 +43,9 @@ catalog still omits `plan__*`.
 ## Smoke (no secrets)
 
 ```powershell
-curl.exe -sS https://plan.ntsa.uk/
+curl.exe -sS https://plan-mcp.ntsa.uk/
 # Landing JSON/HTML notes tools list_catalog + get_skill
-curl.exe -sS -o NUL -w "%{http_code}" https://plan.ntsa.uk/mcp
+curl.exe -sS -o NUL -w "%{http_code}" https://plan-mcp.ntsa.uk/mcp
 # Expect 200 on the MCP path (POST JSON-RPC for real tool calls)
 ```
 
@@ -55,7 +55,7 @@ Live npm smoke (when present in this repo): `npm run smoke:live` under
 ## Skills on the host
 
 Catalog mirrors `.grok/skills` in this repo (visionary, plan-*, harvest*).
-How-to-plan harvest still targets **SimonBarnett/skills-visionary** via
+How-to-plan harvest still targets **SimonBarnett/plan-mcp** via
 Bob intake (`harvest-skills-visionary`). Never park how-to-plan under
 bobiverse.
 
@@ -72,4 +72,4 @@ bobiverse.
 - Vision gate: `visionary`
 - Plan git path: `plan-git-from-plan`
 - Harvest: `harvest-skills-visionary`
-- Live host: https://plan.ntsa.uk
+- Live host: https://plan-mcp.ntsa.uk

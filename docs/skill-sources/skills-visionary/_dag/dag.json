@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "built": "2026-12-02",
+  "built": "2026-12-09",
   "repo": "SimonBarnett/skills-visionary",
   "lessonsRoot": "docs/skill-sources/skills-visionary",
   "nodeCount": 11,
@@ -48,7 +48,7 @@
       "title": "harvest skills visionary",
       "path": "apps/mcp-catalog/catalog/harvest-skills-visionary/SKILL.md",
       "topic": "harvest",
-      "summary": "Promote visionary playbooks into SimonBarnett/skills-visionary .grok/skills on GitHub. Use when the visionary intake procedure changes, or the user says harvest visionary, harvest skills-visionary, or",
+      "summary": "Promote visionary playbooks into SimonBarnett/plan-mcp .grok/skills on GitHub. Use when the visionary intake procedure changes, or the user says harvest visionary, harvest skills-visionary, or /harves",
       "triggers": [
         "harvest skills visionary",
         "harvest-skills-visionary"
@@ -108,7 +108,7 @@
       "title": "plan mcp setup",
       "path": "apps/mcp-catalog/catalog/plan-mcp-setup/SKILL.md",
       "topic": "plan",
-      "summary": "Connect an MCP client to the public Plan Agent catalog at https://plan.ntsa.uk/mcp. Use when the user says plan MCP, load plan.ntsa.uk, plan__list_catalog, plan__get_skill, or /plan-mcp-setup.",
+      "summary": "Connect an MCP client to the public Plan Agent catalog at https://plan-mcp.ntsa.uk/mcp. Use when the user says plan MCP, load plan-mcp.ntsa.uk, plan__list_catalog, plan__get_skill, or /plan-mcp-setup.",
       "triggers": [
         "plan mcp setup",
         "plan-mcp-setup"

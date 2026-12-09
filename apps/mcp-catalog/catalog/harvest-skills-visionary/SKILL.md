@@ -1,7 +1,7 @@
 ---
 name: harvest-skills-visionary
 description: >
-  Promote visionary playbooks into SimonBarnett/skills-visionary
+  Promote visionary playbooks into SimonBarnett/plan-mcp
   .grok/skills on GitHub. Use when the visionary intake procedure
   changes, or the user says harvest visionary, harvest skills-visionary,
   or /harvest-skills-visionary. Do not harvest IRC or fleet jobs here.
@@ -9,7 +9,7 @@ description: >
 
 # Harvest skills-visionary
 
-Remote: `https://github.com/SimonBarnett/skills-visionary`.
+Remote: `https://github.com/SimonBarnett/plan-mcp`.
 Local clone: `D:\ai\skills-visionary` or `C:\ai\skills-visionary`.
 
 This repo owns the visionary playbook and Plan-seat `plan-*` helpers.
@@ -27,18 +27,18 @@ Honesty box: foundation `.grok/skills/harvest-agent-skills`.
 credentials required. Prefer:
 
 ```text
-Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/skills-visionary -Kind harvest|skill|fr -Title '...' -Body '...'
+Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp -Kind harvest|skill|fr -Title '...' -Body '...'
 ```
 
 and close the session with:
 
 ```text
-Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary -Summary '...' -Lesson '...'
-Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary -Flush
+Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Summary '...' -Lesson '...'
+Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Flush
 ```
 
 Skill changes (`-Kind skill`) and tool changes (`-Kind fr`) for
-`SimonBarnett/skills-visionary` go through that intake. Do **not** open
+`SimonBarnett/plan-mcp` go through that intake. Do **not** open
 them with `gh pr create` or any other GitHub pull request. Never push
 `origin/main`. Never put tokens in harvest bodies.
 
@@ -71,10 +71,10 @@ account for honesty-box harvest.
 
 Route order:
 
-1. **Default:** `Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/skills-visionary -Kind harvest|skill|fr ...`
+1. **Default:** `Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp -Kind harvest|skill|fr ...`
    -> `POST https://bob.ntsa.uk/bob/v1/intake` (HTTP 202). Offline: local
-   outbox queue; `Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary -Flush` retries.
-2. **Session closer (always):** `Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary -Summary '...' -Lesson '...'` then `-Flush`.
+   outbox queue; `Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Flush` retries.
+2. **Session closer (always):** `Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Summary '...' -Lesson '...'` then `-Flush`.
 3. **Not GitHub.** Do not open a pull request for a skill or tool change
    on this repo. Intake is the publish path. Never push `origin/main`.
    Never invent or paste tokens into bodies.
@@ -87,10 +87,10 @@ Never instruct that Plan harvest **requires** `gh login`.
 Plan seats harvest how-to-plan lessons with:
 
 ```text
-Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary -Summary '...' -Lesson '...'
+Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Summary '...' -Lesson '...'
 ```
 
-or `Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/skills-visionary -Kind harvest ...`.
+or `Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp -Kind harvest ...`.
 
 **Never** let tipform / bob-worker / tray / OpenCode word cues in a how-to-plan
 lesson rewrite that tip to `SimonBarnett/bobiverse`. The honesty box for Plan
@@ -125,12 +125,12 @@ locally when they can.
 ## Harvested lessons (intake)
 - VIS-D1..D4 Depends-on park lessons (harvested under VIS-D5): grammar is `#N` / `owner/repo#N` / `(none)` (VIS-D1); Plan park stamps those on the GitHub issue body (VIS-D2); `validate-vision-pack.py` rejects bare backlog ids like BOB-06 (VIS-D3); explicit empty stamp is `Depends-on: (none)` (VIS-D4). Cite in docs/skill-harvest-log.md.
 
-- Connect Plan MCP in Grok Build with `grok mcp add --transport http plan https://plan.ntsa.uk/mcp` then `grok mcp doctor plan` (2 tools). Mid-session add can doctor-green while `plan__list_catalog` / `plan__get_skill` stay missing until MCP reconnect or a new session. Skill: `plan-mcp-setup`.
+- Connect Plan MCP in Grok Build with `grok mcp add --transport http plan https://plan-mcp.ntsa.uk/mcp` then `grok mcp doctor plan` (2 tools). Mid-session add can doctor-green while `plan__list_catalog` / `plan__get_skill` stay missing until MCP reconnect or a new session. Skill: `plan-mcp-setup`.
 - Cross-repo Plan themes (bobiverse tray + skills-visionary Plan agent + priority-mcp Priority agent): park **one GitHub issue per acceptance row** with a per-repo index markdown; do not one omnibus issue per repo. Phase-gate models webhook / Weights before tray start-arg consumers; Plan/Priority MSI FRs may build in parallel; bob-ear consume waits on vendor assets. How-to-plan only — product FR bodies stay in each repo's docs.
 - After park-only filing, when the operator says dispatch: rewrite every living FR issue body the same turn (drop Park-only / Do not bob-job), then Start-BobBuildLoop. Leaving park veto text on `feature-request` issues makes workers GIVEUP as if the item were not an FR. Loop state lives under `$env:BOB_BRIDGE_HOME\loops` (commonly `D:\ai\agentic_irc\loops`).
 - Name FR indexes `docs/fr-index-*.md`, not `docs/feature-request-*-index.md`, or skills-visionary `vision-pack` validate CI fails (index has no Shape/Success).
 - `validate-vision-pack.py` rejects Success rows whose how-measured lacks an observable (path like `docs/`, backtick command, CI/workflow cue). Patch how-measured before park; skills-visionary `vision-pack` validate CI is required — fix the pack, do not teach admin-merge.
-- Plan agent **product** binary/MSI/GANTT branding harvest and FRs live on **skills-visionary** / plan.ntsa.uk releases; bobiverse owns tray menu consume and bob-ear MSI embed. Do not treat `bob-worker --mode plan` as the long-term Plan product binary (VIS product slices).
+- Plan agent **product** binary/MSI/GANTT branding harvest and FRs live on **skills-visionary** / plan-mcp.ntsa.uk releases; bobiverse owns tray menu consume and bob-ear MSI embed. Do not treat `bob-worker --mode plan` as the long-term Plan product binary (VIS product slices).
 - When FR-F landing depends on FR-E Next scaffold and main only has DAG sync, co-implement both in one PR with Closes for each issue rather than GIVEUP on the dependency.
 - When product open issues are 0 after a closed stay-dark provider wave, Plan gap analysis targets vision UNKNOWN + parked drains + per-account enable docs - draft small FRs first and file one slice at a time (anti-omnibus); use detached origin/main worktree when the product clone is dirty/behind
 - When the operator explicitly says create all Phase-3 FRs, file many small Goal/Deliverables/Testable issues in one turn (one GitHub issue per FR) and close the park-process pointer with Refs - that satisfies anti-omnibus without leaving the backlog unfiled
@@ -153,9 +153,9 @@ locally when they can.
 
 - VIS-02 settings flags land as apps/plan_agent CLI before VIS-01 wraps PlanAgent.exe; measure help/dry-run shows --model/--context/--effort
 - VIS-09 bob-ear vendor contract: ship docs/vendor-contract-bob-ear.md with MSI/exe URLs, plan-v* scheme, and docs/vendor/*.json twin for BOB-44/49
-- A Plan seat start is not loaded until list_catalog and get_skill both return from https://plan.ntsa.uk/mcp.
+- A Plan seat start is not loaded until list_catalog and get_skill both return from https://plan-mcp.ntsa.uk/mcp.
 - A Plan seat loads skills only from that MCP. If the catalog is down, stop; do not read a local clone. One start card: new product or FR digest. Suggest repos only after an FR digest. Further cards wait until the operator types the brief.
-- VIS-08: expose PlanAgent.msi on plan.ntsa.uk HTML (home + /downloads) via lib/downloads.ts; asset publish is VIS-07
+- VIS-08: expose PlanAgent.msi on plan-mcp.ntsa.uk HTML (home + /downloads) via lib/downloads.ts; asset publish is VIS-07
 - The Plan standalone MSI is tools/out/PlanAgent.msi from tools/build_plan_agent_msi.py. Do not commit the built MSI.
 - When a stacked Plan CLI PR conflicts on cli.py after the parent merged, keep both the settings flags and the fuel-empty quit.
 - VIS-07 PlanAgent.msi hostile MRB requires File table count >= 1 (MZ stub PlanAgent.exe ok); empty msilib.init_database alone FAILs.

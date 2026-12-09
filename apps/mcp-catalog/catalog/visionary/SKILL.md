@@ -28,7 +28,7 @@ PR worker. TipForm **Plan** seats load **this pack only**
 ### CAST IRON — opening intake (MCP only, one card, then type)
 
 A Plan seat **must** load skills only from connected MCP catalogs. For this
-seat that is `https://plan.ntsa.uk/mcp`: `list_catalog`, then `get_skill`
+seat that is `https://plan-mcp.ntsa.uk/mcp`: `list_catalog`, then `get_skill`
 for `visionary` (and any other catalog skill the brief needs). That
 response is the skill text.
 
@@ -319,7 +319,7 @@ the data, never to this skill book. No secrets in exports or commits.
   Fail-when Testable is manual-only or the implement PR has no named CI
   evidence.
 
-- Multi-host public plan (bob.ntsa.uk and mcp.ntsa.uk) plus a visual system: file the first FR as the shared visual system and HTML mocks. Leave host-specific downloads, commands, and agent-download slices as unfiled drafts. Cross-repo mcp work stays on priority-mcp drafts, not a bobiverse omnibus.
+- Multi-host public plan (bob.ntsa.uk and priority-mcp.ntsa.uk) plus a visual system: file the first FR as the shared visual system and HTML mocks. Leave host-specific downloads, commands, and agent-download slices as unfiled drafts. Cross-repo mcp work stays on priority-mcp drafts, not a bobiverse omnibus.
 - If the operator says nobody knows about an old LAN port, plan a quiet removal. Do not write a deprecation brochure.
 - Market or currency hold: lock the gate in docs, then one small FR per held id that sets registry enabled false without deleting folders. Mark open enable issues and PRs hold / not-planned, and retarget enablement floor pins. Docs park uses Refs, not Closes. Do not copy the product keep/hold id list into this skill.
 - Public download labels use the product name (Priority Agent), never an internal release tag.
@@ -333,7 +333,7 @@ the data, never to this skill book. No secrets in exports or commits.
 - When the operator asks for anti-omnibus filing and one open issue already bundles several testable deliverables, file one issue per deliverable in that turn. Comment the bundle with every successor number, then close the bundle. Do not leave the bundle and the slices both open. Park the mirrors in a docs pull request that uses Refs so the slices stay open.
 - **CAST IRON file-all under held digest (operator 2026-11-24 + 2026-11-26):** after approve, same turn file **every nested Digest** and **every child FR** under a held parent `Digest:` (`fr-digest`+`hold`). Anti-omnibus = **small** Goal/Deliverables/Testable FRs for non-frontier seats — **always create all Digests and all FRs**; never defer FRs because the pack is large. Each child: plain `Depends-on: #<digest>` plus prior-slice Depends-on (no token-waste NACK). Cross-repo: `Depends-on: owner/repo#digest`. Patch every Digest Children table the same turn. **Fail-when:** only D0/FR-A filed; Digests without their FRs; “anti-omnibus” used to leave drafts. Unfiled drafts only when operator explicitly says park-as-drafts / file-one. Open with `gh issue create` or intake `-Kind fr`. Do not copy the filed issue map into this skill.
 - Shared theme across several product repos: one issue per acceptance row **per repo**, plus an index markdown that maps IDs to issue URLs after create. Cross-link depends-on. Park-only until the operator says dispatch. Success how-measured must pass `tools/validate-vision-pack.py` (observable path/command); shared `docs/mocks/<slug>/` with `--mocks-dir` when Shape is LOCKED.
-- Plan MCP skills load from `https://plan.ntsa.uk/mcp` (`plan-mcp-setup`). Plan distributable (exe/MSI/icon) FRs park on `SimonBarnett/skills-visionary`; tray/bob-ear consume FRs park on `SimonBarnett/bobiverse`.
+- Plan MCP skills load from `https://plan-mcp.ntsa.uk/mcp` (`plan-mcp-setup`). Plan distributable (exe/MSI/icon) FRs park on `SimonBarnett/plan-mcp`; tray/bob-ear consume FRs park on `SimonBarnett/bobiverse`.
 - **Worker skill vs Plan skill home (CAST IRON):** playbooks that **Bob FR/MRB workers** load at job time (external APIs, shop IRC, search-while-writing) park under the **product** repo skill tree (e.g. `SimonBarnett/bobiverse` → `bob/.grok/skills/…`). Do **not** put those worker skills in `skills-visionary`. Plan seats own vision packs, digests, Depends-on, and how-to-plan harvests only. If the operator says “worker needs X”, file the FR on the worker’s home repo, still with an **`fr-digest`**.
 - **validate-vision-pack mocks on no-UI parks:** Shape LOCKED `service` still runs the mocks gate against sibling `docs/mocks/`. If that folder lacks root `home.html` / `empty.html` / `error.html`, park minimal stubs under `docs/mocks/<slug>/` and pass `--mocks-dir` (stubs may say “no product UI”). Do not skip the park or invent a website shape to dodge mocks.
 - **Catalog mirror after visionary edits:** after changing `.grok/skills/visionary/SKILL.md`, run `python tools/build-skill-dag.py` (and `--check`) in the same harvest PR so `apps/mcp-catalog/catalog/visionary/SKILL.md` and `_dag` stay in sync — otherwise CI `mcp-catalog-dag` fails.
@@ -416,10 +416,10 @@ the data, never to this skill book. No secrets in exports or commits.
 When this session creates or changes a skill playbook, **always** run
 honesty-box harvest to the **relevant home repo in the same turn**.
 Foundation: `harvest-agent-skills`. Visionary/plan-git learnings ->
-`SimonBarnett/skills-visionary` via **Bob intake only** (FR-K / #87):
-`Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/skills-visionary -Kind skill`
+`SimonBarnett/plan-mcp` via **Bob intake only** (FR-K / #87):
+`Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp -Kind skill`
 (or `-Kind fr` for a tool change) and
-`Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary -Flush`.
+`Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Flush`.
 **No GitHub credentials required.** Skill and tool changes for this repo
 go through that intake. Do **not** open them with `gh pr create` or any
 other GitHub pull request. Never harvest-push `main`. Never require
@@ -436,7 +436,7 @@ A tip whose only file is `docs/intake-harvest` never enters review. To unblock a
 ## Do not
 
 - Load a Plan skill from a local clone or `~/.grok/skills` at session
-  open. Skills come from connected MCPs (`https://plan.ntsa.uk/mcp`).
+  open. Skills come from connected MCPs (`https://plan-mcp.ntsa.uk/mcp`).
   If the catalog is down, stop. Do not fall back to disk.
 - Ask more than one card before the operator has typed the brief. The
   only start card is new product vs FR digest. Suggest repos only after
@@ -452,7 +452,7 @@ A tip whose only file is `docs/intake-harvest` never enters review. To unblock a
   create a repo or set webhooks  -  use `plan-*` skills in this pack.
 - Split architecture or stack into a second skill (sections of this one).
 - End a turn with new skills or tool changes only in chat/temp/`~/.grok`
-  and no Bob intake on `SimonBarnett/skills-visionary`.
+  and no Bob intake on `SimonBarnett/plan-mcp`.
 - Open a skills-visionary skill or tool change with `gh pr create` (intake
   is the path).
 - File an **omnibus** FR (many independent slices in one issue)  -  CAST
