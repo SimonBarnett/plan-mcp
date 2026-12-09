@@ -1,13 +1,28 @@
 ---
 name: harvest-skills-visionary
 description: >
-  Promote visionary playbooks into SimonBarnett/plan-mcp
-  .grok/skills on GitHub. Use when the visionary intake procedure
-  changes, or the user says harvest visionary, harvest plan-mcp,
-  or /harvest-skills-visionary. Do not harvest IRC or fleet jobs here.
+  CAST IRON: /harvest files issues, feature requests, skills, and tools
+  through Bob intake for SimonBarnett/plan-mcp. When other agent MCPs are
+  loaded, /harvest also runs each of their harvest skills. Use for harvest
+  visionary, harvest plan-mcp, or /harvest-skills-visionary. Do not harvest
+  IRC or fleet jobs here.
 ---
 
 # Harvest plan-mcp
+
+## `/harvest` when several MCPs are loaded
+
+`/harvest` runs this skill. When bob-mcp, jeeves-mcp, or priority-mcp is also loaded, run each of those harvest skills in the same turn. Each filing uses that MCP's own `-Repo`. Do not stop after the first intake. This skill still files only `SimonBarnett/plan-mcp`.
+
+```powershell
+.\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp -Kind issue -Title "short title" -Body "what / where / evidence / fix"
+.\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp -Kind fr -Title "short title" -Body "goal / deliverable / test"
+.\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp -Kind skill -Title "skill: book name" -Body "trigger, steps, owner"
+.\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp -Kind issue -Title "tool: name" -Body "what the tool does, where it lives, gap or fix"
+.\scripts\Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Summary "..." -Lesson "..." -Flush
+```
+
+`POST https://bob.ntsa.uk/bob/v1/intake`. Allowed `-Kind` values are `issue`, `fr`, `skill`, and `harvest`. There is no `tool` kind. File a tool as `-Kind issue` with a `tool:` title. A pull request does not replace the intake line.
 
 Remote: `https://github.com/SimonBarnett/plan-mcp`.
 Local clone: `D:\ai\plan-mcp` or `C:\ai\plan-mcp`.
@@ -37,7 +52,7 @@ Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Summary '...' -Lesson '
 Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Flush
 ```
 
-Skill changes (`-Kind skill`) and tool changes (`-Kind fr`) for
+Skill changes (`-Kind skill`), feature requests (`-Kind fr`), issues (`-Kind issue`), and tools (`-Kind issue` titled `tool:`) for
 `SimonBarnett/plan-mcp` go through that intake. Do **not** open
 them with `gh pr create` or any other GitHub pull request. Never push
 `origin/main`. Never put tokens in harvest bodies.
