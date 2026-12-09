@@ -46,7 +46,7 @@ def test_fr153_program_flags():
         ".grok",
         "skills",
         "OpeningBrief",
-        "plan.ntsa.uk/mcp",
+        "plan-mcp.ntsa.uk/mcp",
         "FR digest",
         "Do not read a local git clone",
     ):

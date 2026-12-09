@@ -21,8 +21,8 @@ def _text(name: str) -> str:
 def test_fr42_plan_git_cast_iron_uses_skills_visionary():
     text = _text("plan-git-from-plan")
     assert "CAST IRON" in text
-    assert "-Repo SimonBarnett/skills-visionary" in text
-    assert "Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary" in text
+    assert "-Repo SimonBarnett/plan-mcp" in text
+    assert "Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp" in text
     # Stale bobiverse how-to-plan cite must not appear as the harvest target.
     bad = re.findall(
         r"(?:Report-BobiverseIntakeIssue|Invoke-BobiverseHarvest)\.ps1[^\n]*-Repo\s+SimonBarnett/bobiverse",
