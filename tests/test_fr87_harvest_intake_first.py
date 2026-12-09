@@ -13,8 +13,8 @@ def test_harvest_skills_visionary_intake_first_no_gh_required():
     text = HSV.read_text(encoding="utf-8")
     assert "FR-K" in text or "#87" in text
     assert "bob.ntsa.uk/bob/v1/intake" in text
-    assert "Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/skills-visionary" in text
-    assert "Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary" in text
+    assert "Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp" in text
+    assert "Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp" in text
     assert "Intake-first" in text or "intake-first" in text.lower() or "Plan-seat default" in text
     # Must not claim Plan harvest requires gh login.
     forbid = re.compile(
@@ -30,8 +30,8 @@ def test_harvest_skills_visionary_intake_first_no_gh_required():
 def test_visionary_skill_points_intake_not_branch_pr_only():
     text = VISIONARY.read_text(encoding="utf-8")
     assert "Bob intake only" in text or "Bob intake first" in text or "intake first" in text.lower()
-    assert "SimonBarnett/skills-visionary" in text
-    assert "Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/skills-visionary" in text
+    assert "SimonBarnett/plan-mcp" in text
+    assert "Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp" in text
     assert "no GitHub credentials required" in text or "No GitHub credentials" in text
     # Old mandatory-only "branch + PR" line must be gone from Harvest section.
     harvest = text.split("## Harvest", 1)[-1].split("## Do not", 1)[0]

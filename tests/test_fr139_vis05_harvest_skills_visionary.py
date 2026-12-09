@@ -1,6 +1,6 @@
 """VIS-05 / FR #139: Plan harvest -> skills-visionary via bob intake.
 
-AGENTS + harvest skills must cite SimonBarnett/skills-visionary.
+AGENTS + harvest skills must cite SimonBarnett/plan-mcp.
 Fail when how-to-plan harvest examples target bobiverse.
 """
 from __future__ import annotations
@@ -24,9 +24,9 @@ def test_fr139_agents_md_cites_skills_visionary_intake():
     assert AGENTS.is_file(), "VIS-05 requires root AGENTS.md"
     text = AGENTS.read_text(encoding="utf-8")
     assert "CAST IRON" in text
-    assert "SimonBarnett/skills-visionary" in text
-    assert "Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/skills-visionary" in text
-    assert "Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary" in text
+    assert "SimonBarnett/plan-mcp" in text
+    assert "Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp" in text
+    assert "Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp" in text
     assert "bob.ntsa.uk/bob/v1/intake" in text or "Bob intake" in text
     assert "Never" in text and "bobiverse" in text.lower()
     assert BAD_HOWTO_PLAN_BOBIVERSE.findall(text) == []
@@ -34,9 +34,9 @@ def test_fr139_agents_md_cites_skills_visionary_intake():
 
 def test_fr139_harvest_skill_enforces_skills_visionary_repo():
     text = HSV.read_text(encoding="utf-8")
-    assert "-Repo SimonBarnett/skills-visionary" in text
-    assert "Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary" in text
-    assert "Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/skills-visionary" in text
+    assert "-Repo SimonBarnett/plan-mcp" in text
+    assert "Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp" in text
+    assert "Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp" in text
     # Explicit forbid of how-to-plan -> bobiverse rewrite.
     assert "bobiverse" in text.lower()
     assert "Never" in text or "never" in text
@@ -46,13 +46,13 @@ def test_fr139_harvest_skill_enforces_skills_visionary_repo():
 def test_fr139_visionary_skill_harvest_home_is_skills_visionary():
     text = VISIONARY.read_text(encoding="utf-8")
     harvest = text.split("## Harvest", 1)[-1]
-    assert "SimonBarnett/skills-visionary" in harvest
-    assert "Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/skills-visionary" in harvest
+    assert "SimonBarnett/plan-mcp" in harvest
+    assert "Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp" in harvest
     assert BAD_HOWTO_PLAN_BOBIVERSE.findall(harvest) == []
 
 
 def test_fr139_readme_points_at_agents_harvest():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert "AGENTS.md" in readme
-    assert "SimonBarnett/skills-visionary" in readme
+    assert "SimonBarnett/plan-mcp" in readme
     assert "Never" in readme and "bobiverse" in readme.lower()
