@@ -1,5 +1,20 @@
-const DEFAULT_ORIGIN = 'https://plan-mcp.ntsa.uk';
-const EXACT_HOSTS = new Set(['plan-mcp.ntsa.uk', 'plan.ntsa.uk']);
+const CANONICAL_HOST = 'plan-mcp.ntsa.uk';
+const DEFAULT_ORIGIN = `https://${CANONICAL_HOST}`;
+/** Legacy plan.ntsa.uk stays allowlisted (worker rewrites Host to it) but is never the published origin. */
+const EXACT_HOSTS = new Set([CANONICAL_HOST, 'plan.ntsa.uk']);
+
+function canonicalizeOrigin(origin: string): string {
+  try {
+    const url = new URL(origin);
+    if (url.hostname === 'plan.ntsa.uk') {
+      url.hostname = CANONICAL_HOST;
+      return url.origin;
+    }
+  } catch {
+    /* keep the caller's origin */
+  }
+  return origin;
+}
 
 function firstToken(value: string | null | undefined): string {
   return (value || '').split(',')[0].trim();
@@ -15,7 +30,7 @@ export function catalogPublicOrigin(opts?: {
   if (fromEnv) {
     try {
       const url = new URL(fromEnv);
-      if (!url.username && !url.password) return url.origin;
+      if (!url.username && !url.password) return canonicalizeOrigin(url.origin);
     } catch {
       /* fall through */
     }
@@ -48,5 +63,5 @@ export function catalogPublicOrigin(opts?: {
     scheme = local ? 'http' : 'https';
   }
   if (port && local) return `${scheme}://${hostname}:${port}`;
-  return `${scheme}://${hostname}`;
+  return canonicalizeOrigin(`${scheme}://${hostname}`);
 }
