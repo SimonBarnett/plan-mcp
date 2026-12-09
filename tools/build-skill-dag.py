@@ -153,7 +153,7 @@ def main() -> None:
     dag = {
         "version": 1,
         "built": built,
-        "repo": "SimonBarnett/skills-visionary",
+        "repo": "SimonBarnett/plan-mcp",
         "lessonsRoot": "docs/skill-sources/skills-visionary",
         "nodeCount": len(nodes),
         "edgeCount": len(edges),

@@ -1,9 +1,9 @@
 # FR: executable vision-pack gate and CI
 
-**GitHub issue:** https://github.com/SimonBarnett/skills-visionary/issues/6
+**GitHub issue:** https://github.com/SimonBarnett/plan-mcp/issues/6
 **Date:** 2026-09-23
 **Source:** `cursor[bot]` visionary review of `main` (body cites `20617e4`; flamingo parks from `b9913fc`).
-**Repo:** `SimonBarnett/skills-visionary`
+**Repo:** `SimonBarnett/plan-mcp`
 **Skill:** `visionary` (this pack). Separate from #1 (pack park), #2/#4 (FR required).
 
 ## Ultimate objective

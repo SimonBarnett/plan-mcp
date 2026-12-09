@@ -1,6 +1,6 @@
 # Depends-on grammar (Plan stamps)
 
-**Repo:** SimonBarnett/skills-visionary  
+**Repo:** SimonBarnett/plan-mcp  
 **ID:** VIS-D1 / FR #147  
 **Skill:** `.grok/skills/visionary/SKILL.md`
 

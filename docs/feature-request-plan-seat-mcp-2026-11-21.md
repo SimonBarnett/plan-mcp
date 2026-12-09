@@ -1,6 +1,6 @@
-# Feature request: Plan seat: load skills from plan.ntsa.uk MCP
+# Feature request: Plan seat: load skills from plan-mcp.ntsa.uk MCP
 
-**Repo:** `SimonBarnett/skills-visionary`  
+**Repo:** `SimonBarnett/plan-mcp`  
 **ID:** `VIS-04`  
 **Phase:** `P4`  
 **Date:** 2026-11-21  
@@ -12,7 +12,7 @@
 
 ## Objective
 
-Deliver exactly one acceptance slice: **Plan seat: load skills from plan.ntsa.uk MCP**.
+Deliver exactly one acceptance slice: **Plan seat: load skills from plan-mcp.ntsa.uk MCP**.
 
 LOCKED
 
@@ -20,7 +20,7 @@ LOCKED
 
 | id | metric | target | how measured | fail-when |
 |----|--------|--------|--------------|-----------|
-| S1 | Loads plan.ntsa.uk MCP | list_catalog/get_skill at start | MCP smoke against https://plan.ntsa.uk/mcp | No MCP load |
+| S1 | Loads plan-mcp.ntsa.uk MCP | list_catalog/get_skill at start | MCP smoke against https://plan-mcp.ntsa.uk/mcp | No MCP load |
 
 LOCKED
 
@@ -28,13 +28,13 @@ LOCKED
 
 Primary: app
 
-Hybrid note: anti-omnibus slice of theme `Bob ear systray Agents/Workers/Weights + models webhook`; reuse existing SimonBarnett/skills-visionary product surface.
+Hybrid note: anti-omnibus slice of theme `Bob ear systray Agents/Workers/Weights + models webhook`; reuse existing SimonBarnett/plan-mcp product surface.
 
 LOCKED
 
 ## Stack
 
-Default: existing SimonBarnett/skills-visionary stack (Windows fleet, public GitHub, bob intake). This slice does not invent SaaS hosts or secrets.
+Default: existing SimonBarnett/plan-mcp stack (Windows fleet, public GitHub, bob intake). This slice does not invent SaaS hosts or secrets.
 
 Why: smallest shippable FR for anti-omnibus park.
 
@@ -45,7 +45,7 @@ LOCKED
 ## Architecture
 
 ```
-theme brief -> VIS-04 slice -> SimonBarnett/skills-visionary change surface
+theme brief -> VIS-04 slice -> SimonBarnett/plan-mcp change surface
 depends: VIS-01
 ```
 

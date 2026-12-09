@@ -1,11 +1,11 @@
-"""VIS-08 / FR #140: plan.ntsa.uk HTML/docs expose PlanAgent.msi download link."""
+"""VIS-08 / FR #140: plan-mcp.ntsa.uk HTML/docs expose PlanAgent.msi download link."""
 from __future__ import annotations
 
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MSI = (
-    "https://github.com/SimonBarnett/skills-visionary/"
+    "https://github.com/SimonBarnett/plan-mcp/"
     "releases/latest/download/PlanAgent.msi"
 )
 PAGE = ROOT / "apps" / "mcp-catalog" / "app" / "page.tsx"

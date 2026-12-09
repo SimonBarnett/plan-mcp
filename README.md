@@ -1,6 +1,6 @@
 # Plan Agent
 
-Repo: `SimonBarnett/skills-visionary` (plan.ntsa.uk).
+Repo: `SimonBarnett/plan-mcp` (plan-mcp.ntsa.uk).
 Skill pack for **Plan seats**: agents (and humans) who turn a new-product
 idea into a measurable vision pack, then create the GitHub repo and wire
 Bob webhooks so the fleet can build it.
@@ -11,7 +11,7 @@ fleet (`agentic_irc`) or the full build pack (`agentic_build`). TipForm
 success metrics, then run `plan-git-from-plan` without installing
 everything else.
 
-Remote: https://github.com/SimonBarnett/skills-visionary  
+Remote: https://github.com/SimonBarnett/plan-mcp  
 Vision: [`docs/vision.md`](docs/vision.md)  
 Vendored Plan seat tree: [plan-agent/](plan-agent/) (from bobiverse; see plan-agent/SOURCE_SHA.txt)  
 .NET launcher: [launcher/](launcher/) builds PlanAgent.exe (FR #153; mirrors priority-mcp PriorityAgent.exe)  
@@ -36,7 +36,7 @@ Vendor contract (bob-ear BOB-44/49): [docs/vendor-contract-bob-ear.md](docs/vend
 | `plan-bob-webhooks` | GitHub hook -> Bob `/bob/v1/git` | Step 2 of plan-git; any new product repo that needs fleet git events |
 | `plan-enable-prs` | Forking / no blocking ruleset / Cursor app | Step 3 of plan-git; when `cursor[bot]` cannot open PRs |
 | `harvest-skills-visionary` | PR learnings back to this repo | After a Plan session teaches a reusable how-to-plan rule |
-| `plan-mcp-setup` | Connect Grok/MCP clients to plan.ntsa.uk | Load Plan catalog MCP; empty `plan__*` tools |
+| `plan-mcp-setup` | Connect Grok/MCP clients to plan-mcp.ntsa.uk | Load Plan catalog MCP; empty `plan__*` tools |
 
 ## Install (copy into agent home)
 
@@ -71,19 +71,19 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\New-BobGitWebhook.ps1 
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\Grant-CursorGitHubApp.ps1
 ```
 
-## Live: plan.ntsa.uk
+## Live: plan-mcp.ntsa.uk
 
 Public Plan landing + MCP catalog (no secrets):
 
 | Surface | URL | Status |
 |---------|-----|--------|
-| Landing | `https://plan.ntsa.uk` | Live |
-| MCP | `https://plan.ntsa.uk/mcp` | Live (`list_catalog`, `get_skill`) |
+| Landing | `https://plan-mcp.ntsa.uk` | Live |
+| MCP | `https://plan-mcp.ntsa.uk/mcp` | Live (`list_catalog`, `get_skill`) |
 
 Grok Build:
 
 ```powershell
-grok mcp add --transport http plan https://plan.ntsa.uk/mcp
+grok mcp add --transport http plan https://plan-mcp.ntsa.uk/mcp
 grok mcp doctor plan
 ```
 
@@ -107,9 +107,9 @@ Reusable how-to-plan playbooks land here via **Bob intake** (and optional PRs)
 - see [`AGENTS.md`](AGENTS.md) and [`docs/skill-harvest-log.md`](docs/skill-harvest-log.md).
 
 ```text
-Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/skills-visionary -Kind harvest -Title '...' -Body '...'
-Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary -Summary '...' -Lesson '...'
-Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/skills-visionary -Flush
+Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp -Kind harvest -Title '...' -Body '...'
+Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Summary '...' -Lesson '...'
+Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Flush
 ```
 
 **Never** harvest how-to-plan to `SimonBarnett/bobiverse`. Plan content

@@ -14,7 +14,7 @@ const mock = fs.readFileSync(
   'utf8',
 );
 
-test('landing names Plan Agent and plan.ntsa.uk/mcp', () => {
+test('landing names Plan Agent and plan-mcp.ntsa.uk/mcp', () => {
   assert.match(page, /Plan Agent/);
   assert.match(page, /plan\.ntsa\.uk|mcpUrl|\/mcp/);
   assert.match(page, /list_catalog/);

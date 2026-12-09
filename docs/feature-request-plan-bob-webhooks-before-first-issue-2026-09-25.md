@@ -1,7 +1,7 @@
 # Feature request: Plan wires Bob webhooks before first issue/PR
 
-**Issue:** [#19](https://github.com/SimonBarnett/skills-visionary/issues/19)  
-**Related:** [#18](https://github.com/SimonBarnett/skills-visionary/pull/18) (implementation), [#17](https://github.com/SimonBarnett/skills-visionary/issues/17) (PS 5.1 webhook script)
+**Issue:** [#19](https://github.com/SimonBarnett/plan-mcp/issues/19)  
+**Related:** [#18](https://github.com/SimonBarnett/plan-mcp/pull/18) (implementation), [#17](https://github.com/SimonBarnett/plan-mcp/issues/17) (PS 5.1 webhook script)
 
 ## Ultimate objective
 

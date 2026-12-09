@@ -1,9 +1,9 @@
 # FR: vision gate rejects poetry and covers parked FR packs
 
-**GitHub issue:** https://github.com/SimonBarnett/skills-visionary/issues/11
+**GitHub issue:** https://github.com/SimonBarnett/plan-mcp/issues/11
 **Date:** 2026-09-23
 **Source:** `cursor[bot]` visionary review of `main` `2c98dfd`.
-**Repo:** `SimonBarnett/skills-visionary`
+**Repo:** `SimonBarnett/plan-mcp`
 **Skill:** `visionary`. Separate from #1 (pack park) and #6 (validator exists; six fixtures pass).
 
 ## Ultimate objective

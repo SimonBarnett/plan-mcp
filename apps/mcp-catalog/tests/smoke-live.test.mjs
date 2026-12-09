@@ -18,7 +18,7 @@ test('package.json exposes smoke:live', () => {
   assert.equal(pkg.scripts['smoke:live'], 'node scripts/smoke-mcp-live.mjs');
 });
 
-test('smoke-mcp-live.mjs targets plan.ntsa.uk and checks GET / + list_catalog', () => {
+test('smoke-mcp-live.mjs targets plan-mcp.ntsa.uk and checks GET / + list_catalog', () => {
   assert.match(script, /plan\.ntsa\.uk/);
   assert.match(script, /SMOKE_MCP_ORIGIN/);
   assert.match(script, /list_catalog/);

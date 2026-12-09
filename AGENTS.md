@@ -1,6 +1,6 @@
 # AGENTS - Plan Agent / skills-visionary
 
-Repo: `SimonBarnett/plan-mcp` (plan.ntsa.uk).
+Repo: `SimonBarnett/plan-mcp` (plan-mcp.ntsa.uk).
 
 > **CAST IRON RULE - HARVEST AND FILE EVERYTHING (read this first, every time).**
 > 1. ALWAYS harvest how-to-plan lessons and file EVERY issue / FR / bug / gap
