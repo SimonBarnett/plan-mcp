@@ -48,7 +48,7 @@
       "title": "harvest skills visionary",
       "path": "apps/mcp-catalog/catalog/harvest-skills-visionary/SKILL.md",
       "topic": "harvest",
-      "summary": "Promote visionary playbooks into SimonBarnett/plan-mcp .grok/skills on GitHub. Use when the visionary intake procedure changes, or the user says harvest visionary, harvest plan-mcp, or /harves",
+      "summary": "Promote visionary playbooks into SimonBarnett/plan-mcp .grok/skills on GitHub. Use when the visionary intake procedure changes, or the user says harvest visionary, harvest plan-mcp, or /harvest-skills",
       "triggers": [
         "harvest skills visionary",
         "harvest-skills-visionary"
