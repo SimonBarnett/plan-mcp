@@ -25,7 +25,7 @@ description: >
 > 4. Never put a token, password, SASL/NickServ secret, key or private hostname in a filing, a skill or a log.
 
 
-TipForm **Plan** seats load **skills-visionary only**. This skill is the
+TipForm **Plan** seats load **plan-mcp only**. This skill is the
 self-contained bridge that used to live inside `agentic_build`
 `bob-spec-intake` (create + webhook + Cursor app). Fleet build/IRC jobs
 stay in their packs; Plan does not install them.

@@ -12,7 +12,7 @@ description: >
 > 2. File with the intake webhook (no secret or login needed; `POST https://bob.ntsa.uk/bob/v1/intake`; offline it is
 >    queued locally and retried):
 >    `.\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp -Kind harvest -Title "short title" -Body "what / where / evidence / fix"`
->    (FR #3318: Plan process -> skills-visionary; never park Plan lessons under bobiverse harvest. **Harvest how-to-plan only** - process, pitfalls, repo-setup steps; never the plan itself: requirements, designs, product decisions and FR/issue lists stay in `work\plan-*` and the product repo's vision/FR docs, never a skill book; test case bobiverse#3097. Bob fleet tooling lessons (bob-worker/tray) -> `-Repo SimonBarnett/bobiverse`).
+>    (FR #3318: Plan process -> plan-mcp; never park Plan lessons under bobiverse harvest. **Harvest how-to-plan only** - process, pitfalls, repo-setup steps; never the plan itself: requirements, designs, product decisions and FR/issue lists stay in `work\plan-*` and the product repo's vision/FR docs, never a skill book; test case bobiverse#3097. Bob fleet tooling lessons (bob-worker/tray) -> `-Repo SimonBarnett/bobiverse`).
 > 3. BEFORE finishing ANY debugging session run the harvest step:
 >    `.\scripts\Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Summary "what broke / what fixed it" -Lesson "one learned playbook line"`
 >    (how-to-plan lessons only; product decisions are plan content, not harvests; `-Repo SimonBarnett/bobiverse` only for bob-worker/tray/fleet tooling) then `.\scripts\Invoke-BobiverseHarvest.ps1 -Flush`.

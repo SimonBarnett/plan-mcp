@@ -10,7 +10,7 @@ change; do not edit catalog copies as the primary store.
 
 ## DAG
 
-- Source: `docs/skill-sources/skills-visionary/_dag/{dag.json,dag-index.json}`
+- Source: `docs/skill-sources/plan-mcp/_dag/{dag.json,dag-index.json}`
 - Sync: `npm run sync-dag` copies into `data/`
 - Gate: `npm run check-dag` fails on catalog-DAG drift, dangling edges,
   skill-node cycles (topic-topic loops OK), or secret-like blobs in DAG nodes

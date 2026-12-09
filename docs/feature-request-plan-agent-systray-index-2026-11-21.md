@@ -11,7 +11,7 @@
 | VIS-02 | P4 | [#136](https://github.com/SimonBarnett/plan-mcp/issues/136) | Plan exe: start with models webhook settings | `docs/feature-request-plan-exe-models-settings-2026-11-21.md` |
 | VIS-03 | P4 | [#137](https://github.com/SimonBarnett/plan-mcp/issues/137) | Plan exe: no-token dialog + quit | `docs/feature-request-plan-exe-no-token-2026-11-21.md` |
 | VIS-06 | P4 | [#138](https://github.com/SimonBarnett/plan-mcp/issues/138) | Plan GANTT icon asset | `docs/feature-request-plan-gantt-icon-2026-11-21.md` |
-| VIS-05 | P4 | [#139](https://github.com/SimonBarnett/plan-mcp/issues/139) | Plan harvest → skills-visionary via bob intake | `docs/feature-request-plan-harvest-skills-visionary-2026-11-21.md` |
+| VIS-05 | P4 | [#139](https://github.com/SimonBarnett/plan-mcp/issues/139) | Plan harvest → plan-mcp via bob intake | `docs/feature-request-plan-harvest-skills-visionary-2026-11-21.md` |
 | VIS-08 | P4 | [#140](https://github.com/SimonBarnett/plan-mcp/issues/140) | plan-mcp.ntsa.uk downloads: Plan MSI | `docs/feature-request-plan-ntsa-downloads-msi-2026-11-21.md` |
 | VIS-04 | P4 | [#141](https://github.com/SimonBarnett/plan-mcp/issues/141) | Plan seat: load skills from plan-mcp.ntsa.uk MCP | `docs/feature-request-plan-seat-mcp-2026-11-21.md` |
 | VIS-07 | P4 | [#142](https://github.com/SimonBarnett/plan-mcp/issues/142) | Plan standalone MSI | `docs/feature-request-plan-standalone-msi-2026-11-21.md` |

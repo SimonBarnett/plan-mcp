@@ -1,7 +1,7 @@
 {
   "name": "harvest-skills-visionary",
   "title": "harvest skills visionary",
-  "description": "Promote visionary playbooks into SimonBarnett/plan-mcp .grok/skills on GitHub. Use when the visionary intake procedure changes, or the user says harvest visionary, harvest skills-visionary, or /harvest-skills-visionary. Do not harvest IRC o",
+  "description": "Promote visionary playbooks into SimonBarnett/plan-mcp .grok/skills on GitHub. Use when the visionary intake procedure changes, or the user says harvest visionary, harvest plan-mcp, or /harvest-skills-visionary. Do not harvest IRC or fleet ",
   "version": "1.0.0",
   "topic": "harvest",
   "source": ".grok/skills/harvest-skills-visionary/SKILL.md"

@@ -25,7 +25,7 @@ description: >
 
 
 Self-contained harvest from `agentic_build` `bob-spec-intake` **New
-GitHub repo** (create half only). Plan seats load **skills-visionary**
+GitHub repo** (create half only). Plan seats load **plan-mcp**
 only — do not require the full agentic_build pack.
 
 ## Preconditions
@@ -33,8 +33,8 @@ only — do not require the full agentic_build pack.
 - Vision pack written this session (`docs/templates/vision.md` filled).
 - Shape + success LOCKED or UNKNOWN.
 - `python tools/validate-vision-pack.py docs/vision.md --mocks-dir docs/mocks`
-  exits 0 (product `tools/` else sister clone `D:\ai\skills-visionary`,
-  `<ai root>\skills-visionary`, `C:\src\skills-visionary`).
+  exits 0 (product `tools/` else sister clone `D:\ai\plan-mcp`,
+  `<ai root>\plan-mcp`, `C:\src\plan-mcp`).
 - This is a **new product**, not an FR on an existing repo.
 
 ## Steps

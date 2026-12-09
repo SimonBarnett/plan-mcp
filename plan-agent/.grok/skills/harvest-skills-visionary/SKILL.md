@@ -3,11 +3,11 @@ name: harvest-skills-visionary
 description: >
   Promote visionary playbooks into SimonBarnett/plan-mcp
   .grok/skills on GitHub. Use when the visionary intake procedure
-  changes, or the user says harvest visionary, harvest skills-visionary,
+  changes, or the user says harvest visionary, harvest plan-mcp,
   or /harvest-skills-visionary. Do not harvest IRC or fleet jobs here.
 ---
 
-# Harvest skills-visionary
+# Harvest plan-mcp
 
 > **CAST IRON RULE - HARVEST AND FILE EVERYTHING (read this first, every time).**
 > 1. ALWAYS harvest skills you learn and file EVERY issue / FR / bug / gap you find to the intake webhook in the
@@ -15,7 +15,7 @@ description: >
 > 2. File with the intake webhook (no secret or login needed; `POST https://bob.ntsa.uk/bob/v1/intake`; offline it is
 >    queued locally and retried):
 >    `..\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp -Kind harvest -Title "short title" -Body "what / where / evidence / fix"`
->    (FR #3318: Plan/visionary lessons → skills-visionary, not bobiverse harvest; `-Book` optional).
+>    (FR #3318: Plan/visionary lessons → plan-mcp, not bobiverse harvest; `-Book` optional).
 > 3. BEFORE finishing ANY debugging session run the harvest step:
 >    `..\scripts\Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Summary "what broke / what fixed it" -Lesson "one learned playbook line"`
 >    then `..\scripts\Invoke-BobiverseHarvest.ps1 -Flush` to resend anything that was queued while offline.
@@ -23,7 +23,7 @@ description: >
 
 
 Remote: `https://github.com/SimonBarnett/plan-mcp`.
-Local clone: `D:\ai\skills-visionary` or `<ai root>\skills-visionary`.
+Local clone: `D:\ai\plan-mcp` or `<ai root>\plan-mcp`.
 
 This repo owns the visionary playbook and Plan-seat `plan-*` helpers.
 Fleet/build jobs stay `agentic_build` `harvest-agent-skills`. IRC stays

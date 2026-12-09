@@ -1,4 +1,4 @@
-# AGENTS - Plan Agent / skills-visionary
+# AGENTS - Plan Agent / plan-mcp
 
 See [`AGENTS.md`](AGENTS.md). Same CAST IRON harvest rule: how-to-plan lessons
 go to `-Repo SimonBarnett/plan-mcp` via Bob intake (never bobiverse).

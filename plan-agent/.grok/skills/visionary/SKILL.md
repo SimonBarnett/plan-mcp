@@ -19,7 +19,7 @@ description: >
 > 2. File with the intake webhook (no secret or login needed; `POST https://bob.ntsa.uk/bob/v1/intake`; offline it is
 >    queued locally and retried):
 >    `..\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp -Kind harvest -Title "short title" -Body "what / where / evidence / fix"`
->    (FR #3318: Plan process → skills-visionary; product decisions → `-Repo SimonBarnett/<product>`; never bobiverse harvest for those).
+>    (FR #3318: Plan process → plan-mcp; product decisions → `-Repo SimonBarnett/<product>`; never bobiverse harvest for those).
 > 3. BEFORE finishing ANY debugging session run the harvest step:
 >    `..\scripts\Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Summary "what broke / what fixed it" -Lesson "one learned playbook line"`
 >    then `..\scripts\Invoke-BobiverseHarvest.ps1 -Flush` to resend anything that was queued while offline.
@@ -32,7 +32,7 @@ ticket. Opinionated. Measurable. Refuse to start the build until
 
 High-reasoning / plan-mode only. Do not hand this to a cheap Composer
 PR worker. TipForm **Plan** seats load **this pack only**
-(`skills-visionary`) — not the full IRC/build packs.
+(`plan-mcp`) — not the full IRC/build packs.
 
 ## Before anything else
 

@@ -58,7 +58,7 @@ The Next.js process does not read it.
 | build | `rm -rf .next/cache` |
 
 `npm run build` is `node scripts/sync-skill-dag.mjs` (copy
-`docs/skill-sources/skills-visionary/_dag` into `data/`),
+`docs/skill-sources/plan-mcp/_dag` into `data/`),
 `node scripts/check-dag.mjs` (catalog↔DAG sync + public-safe scan), and
 `next build`. The check fails the build on catalog-DAG drift, dangling
 edges, skill-node cycles, or secret-like blobs in DAG nodes.

@@ -14,4 +14,4 @@ Rebuild derived icons from the checked-in source:
 python tools/build_plan_gantt_icon.py
 ```
 
-BOB-48 (bob-ear tray) consumes `plan-gantt.ico` from the skills-visionary release (`docs/vendor/plan-agent-bob-ear.json`).
+BOB-48 (bob-ear tray) consumes `plan-gantt.ico` from the plan-mcp release (`docs/vendor/plan-agent-bob-ear.json`).
