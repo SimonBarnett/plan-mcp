@@ -158,17 +158,17 @@ static class Program
                 char[] frames = ['|', '/', '-', '\\'];
                 while (!stop.IsCancellationRequested)
                 {
-                    Console.Write("\r" + frames[i++ % frames.Length] + " models");
+                    WriteSpinFrame("models", frames[i++ % frames.Length]);
                     Thread.Sleep(80);
                 }
             }) { IsBackground = true };
-            if (!Console.IsOutputRedirected) spin.Start();
+            spin.Start();
             try { ModelsWebhook.TryFillMissing(ref Model, ref Context, ref Effort, "Plan"); }
             finally
             {
                 stop.Cancel();
                 if (spin.IsAlive) spin.Join(TimeSpan.FromSeconds(1));
-                if (!Console.IsOutputRedirected) Console.Write("\r          \r");
+                try { Console.Write("\r          \r"); } catch { }
             }
         }
         catch (Exception ex)
@@ -216,7 +216,7 @@ static class Program
             return 0;
         }
 
-        Console.WriteLine("Starting Plan agent " + LauncherBannerVersion() + " in this console...");
+        // The version on this line is the plan-v tag stamped at publish (not the csproj 1.0.0 placeholder).
         // The tray keeps the LocalSystem environment (USERNAME=MACHINE$, USERPROFILE=systemprofile)
         // even when the token is the interactive user. Grok then cannot read the policy lock there.
         UseInteractiveProfile();
@@ -283,17 +283,31 @@ static class Program
         return (p.ExitCode, stdout, stderr);
     }
 
+    static readonly char[] SpinFrames = ['|', '/', '-', '\\'];
+
+    static void WriteSpinFrame(string label, char frame)
+    {
+        string text = label + " " + frame;
+        try
+        {
+            if (Console.IsOutputRedirected)
+                Console.WriteLine(text);
+            else
+                Console.Write("\r" + text);
+        }
+        catch { }
+        try { Console.Title = "Plan Agent " + text; } catch { }
+    }
+
     static T Spin<T>(string label, Func<T> work)
     {
-        if (Console.IsOutputRedirected) return work();
         using var stop = new CancellationTokenSource();
         var spin = new Thread(() =>
         {
             int i = 0;
-            char[] frames = ['|', '/', '-', '\\'];
             while (!stop.IsCancellationRequested)
             {
-                try { Console.Write("\r" + label + " " + frames[i++ % frames.Length]); } catch { return; }
+                WriteSpinFrame(label, SpinFrames[i++ % SpinFrames.Length]);
                 Thread.Sleep(80);
             }
         }) { IsBackground = true };
@@ -339,14 +353,42 @@ static class Program
             psi.ArgumentList.Add(effort);
         }
         psi.ArgumentList.Add(brief);
+        string label = "Starting Plan agent " + LauncherInformationalVersion();
+        int cursor = -1;
+        try { if (!Console.IsOutputRedirected) cursor = Console.CursorTop; } catch { }
+        using var stop = new CancellationTokenSource();
+        var spin = new Thread(() =>
+        {
+            int i = 0;
+            while (!stop.IsCancellationRequested)
+            {
+                WriteSpinFrame(label, SpinFrames[i++ % SpinFrames.Length]);
+                if (cursor >= 0)
+                {
+                    try { if (Console.CursorTop != cursor) break; } catch { }
+                }
+                Thread.Sleep(80);
+            }
+        }) { IsBackground = true };
+        spin.Start();
         using var p = Process.Start(psi);
         if (p == null)
         {
+            stop.Cancel();
             Console.Error.WriteLine("FATAL: grok did not start");
             return 6;
         }
         Log("grok pid=" + p.Id + " session=" + sessionId + " via=same-console");
-        p.WaitForExit();
+        while (!p.WaitForExit(80))
+        {
+            if (cursor >= 0)
+            {
+                try { if (Console.CursorTop != cursor) break; } catch { }
+            }
+        }
+        stop.Cancel();
+        if (spin.IsAlive) spin.Join(TimeSpan.FromSeconds(1));
+        if (!p.HasExited) p.WaitForExit();
         Log("grok exit=" + p.ExitCode + " session=" + sessionId);
         return p.ExitCode;
     }
