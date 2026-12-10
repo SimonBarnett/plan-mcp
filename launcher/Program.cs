@@ -4,6 +4,7 @@
 // Priority ERP/WCF/customer complexity. No code dependency on priority-mcp.
 using System.Diagnostics;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 
 namespace PlanAgent;
@@ -39,12 +40,36 @@ static class Program
         return LauncherBannerVersion();
     }
 
+    static void Log(string line)
+    {
+        try
+        {
+            string path = @"C:\ai\bob\run\plan-agent.log";
+            Directory.CreateDirectory(@"C:\ai\bob\run");
+            File.AppendAllText(path, DateTime.UtcNow.ToString("o") + " " + line + Environment.NewLine);
+        }
+        catch { }
+    }
+
     static int Main(string[] args)
     {
-        try { return Run(args); }
+        Log("exe=" + Environment.ProcessPath);
+        Log("start args=" + string.Join(" ", args));
+        Log("grok_config=" + (Environment.GetEnvironmentVariable("GROK_CONFIG") ?? ""));
+        AppDomain.CurrentDomain.UnhandledException += (_, e) =>
+        {
+            Log("unhandled " + e.ExceptionObject);
+        };
+        try
+        {
+            int code = Run(args);
+            Log("exit code=" + code);
+            return code;
+        }
         catch (Exception ex)
         {
-            Console.Error.WriteLine("FATAL: " + ex.Message);
+            Log("fatal " + ex);
+            Console.Error.WriteLine("FATAL: " + ex);
             return 1;
         }
     }
@@ -124,13 +149,10 @@ static class Program
             return 0;
         }
 
-        if (Model.Length == 0 || Context.Length == 0 || Effort.Length == 0)
+        try { ModelsWebhook.TryFillMissing(ref Model, ref Context, ref Effort, "Plan"); }
+        catch (Exception ex)
         {
-            try { ModelsWebhook.TryFillMissing(ref Model, ref Context, ref Effort, "Plan"); }
-            catch (Exception ex)
-            {
-                Console.Error.WriteLine("models webhook: " + ex.Message);
-            }
+            Console.Error.WriteLine("models webhook: " + ex.Message);
         }
         Console.WriteLine($"settings model={Model} context={Context} effort={Effort} source=models-webhook");
         if (Model.Length == 0)
@@ -159,49 +181,183 @@ static class Program
         }
 
         var sessionId = Guid.NewGuid().ToString("D");
-        var psi = new ProcessStartInfo
-        {
-            FileName = grok,
-            WorkingDirectory = root,
-            UseShellExecute = false,
-        };
-        // Match bobiverse-bob-plan Grok argv shape (permission-mode plan, new session).
-        // Positional PROMPT starts the interactive session (not --single).
-        foreach (string arg in new[]
-                 {
-                     "--no-auto-update", "--no-alt-screen",
-                     "--cwd", root,
-                     "--permission-mode", "plan",
-                     "--session-id", sessionId,
-                     "--model", Model,
-                 })
-            psi.ArgumentList.Add(arg);
-        if (effort.Length > 0)
-        {
-            psi.ArgumentList.Add("--reasoning-effort");
-            psi.ArgumentList.Add(effort);
-        }
-        psi.ArgumentList.Add(OpeningBrief);
+        string grokArgs = BuildGrokArguments(root, sessionId, Model, effort, ModelsWebhook.Brief(OpeningBrief));
 
         Console.WriteLine($"cli: {grok}");
         Console.WriteLine($"session: {sessionId}");
         if (DryRun)
         {
             Console.WriteLine("Dry run: agent not started.");
-            Console.WriteLine("Would run: " + grok + " " + string.Join(' ', psi.ArgumentList));
+            Console.WriteLine("Would run: " + grok + " " + grokArgs);
             return 0;
         }
 
         Console.WriteLine("Starting Plan agent...");
-        using var p = Process.Start(psi);
-        if (p is null)
+        // The tray keeps the LocalSystem environment (USERNAME=MACHINE$, USERPROFILE=systemprofile)
+        // even when the token is the interactive user. Grok then cannot read the policy lock there.
+        UseInteractiveProfile();
+        // Grok creates this directory itself and fails with os error 183 if it already exists.
+        string runtime = Path.Combine(@"C:\ai\bob\run\grok-host", sessionId);
+        Directory.CreateDirectory(Path.GetDirectoryName(runtime)!);
+        Environment.SetEnvironmentVariable("GROK_AGENT_HOST_RUNTIME_DIR", runtime);
+        Log("runtime=" + runtime);
+        return StartGrokNewConsole(grok, root, grokArgs, sessionId);
+    }
+
+    // The tray is windowless. Inheriting its std handles makes grok exit 1 at once.
+    // CREATE_NEW_CONSOLE and no handle inheritance gives grok its own window.
+    static int StartGrokNewConsole(string grok, string workDir, string grokArgs, string sessionId)
+    {
+        var si = new STARTUPINFO();
+        si.cb = Marshal.SizeOf<STARTUPINFO>();
+        si.lpTitle = "Plan";
+        // One console: cmd hosts grok. If grok exits, the window stays and shows the code.
+        string bat = Path.Combine(@"C:\ai\bob\run", "plan-grok.cmd");
+        Directory.CreateDirectory(@"C:\ai\bob\run");
+        File.WriteAllText(bat, "@echo off\r\n" + QuoteArg(grok) + " " + grokArgs + "\r\necho grok-exit %ERRORLEVEL%\r\npause\r\n");
+        string cmd = "cmd.exe /c " + QuoteArg(bat);
+        if (!CreateProcess(null, cmd, IntPtr.Zero, IntPtr.Zero, false, CREATE_NEW_CONSOLE, IntPtr.Zero, workDir, ref si, out var pi))
         {
-            Console.Error.WriteLine("FATAL: failed to start " + grok);
+            int err = Marshal.GetLastWin32Error();
+            Log("CreateProcess failed win32=" + err + " session=" + sessionId);
+            Console.Error.WriteLine("FATAL: CreateProcess grok win32=" + err);
             return 6;
         }
-        p.WaitForExit();
-        return p.ExitCode;
+        Log("grok pid=" + pi.dwProcessId + " session=" + sessionId + " via=CreateProcess");
+        WaitForSingleObject(pi.hProcess, 0xFFFFFFFF);
+        GetExitCodeProcess(pi.hProcess, out uint code);
+        CloseHandle(pi.hThread);
+        CloseHandle(pi.hProcess);
+        Log("grok exit=" + code + " session=" + sessionId);
+        return (int)code;
     }
+
+    const uint CREATE_NEW_CONSOLE = 0x00000010;
+
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+    static extern bool CreateProcess(
+        string? lpApplicationName,
+        string lpCommandLine,
+        IntPtr lpProcessAttributes,
+        IntPtr lpThreadAttributes,
+        bool bInheritHandles,
+        uint dwCreationFlags,
+        IntPtr lpEnvironment,
+        string lpCurrentDirectory,
+        ref STARTUPINFO lpStartupInfo,
+        out PROCESS_INFORMATION lpProcessInformation);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    static extern uint WaitForSingleObject(IntPtr hHandle, uint dwMilliseconds);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    static extern bool GetExitCodeProcess(IntPtr hProcess, out uint lpExitCode);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    static extern bool CloseHandle(IntPtr hObject);
+
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    struct STARTUPINFO
+    {
+        public int cb;
+        public string? lpReserved;
+        public string? lpDesktop;
+        public string? lpTitle;
+        public int dwX, dwY, dwXSize, dwYSize, dwXCountChars, dwYCountChars, dwFillAttribute, dwFlags;
+        public short wShowWindow, cbReserved2;
+        public IntPtr lpReserved2, hStdInput, hStdOutput, hStdError;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct PROCESS_INFORMATION
+    {
+        public IntPtr hProcess;
+        public IntPtr hThread;
+        public int dwProcessId;
+        public int dwThreadId;
+    }
+
+    static void UseInteractiveProfile()
+    {
+        string profile = Environment.GetEnvironmentVariable("USERPROFILE") ?? "";
+        string user = Environment.GetEnvironmentVariable("USERNAME") ?? "";
+        bool systemEnv = profile.IndexOf("systemprofile", StringComparison.OrdinalIgnoreCase) >= 0
+            || user.EndsWith("$", StringComparison.Ordinal);
+        if (!systemEnv) return;
+        string? interactive = FindInteractiveProfile();
+        if (string.IsNullOrEmpty(interactive))
+        {
+            Log("user-profile=system-env-no-interactive");
+            return;
+        }
+        string root = Path.GetPathRoot(interactive) ?? "C:\\";
+        string homePath = interactive.Substring(root.TrimEnd('\\').Length);
+        if (!homePath.StartsWith("\\")) homePath = "\\" + homePath;
+        Environment.SetEnvironmentVariable("USERPROFILE", interactive);
+        Environment.SetEnvironmentVariable("HOME", interactive);
+        Environment.SetEnvironmentVariable("HOMEDRIVE", root.TrimEnd('\\'));
+        Environment.SetEnvironmentVariable("HOMEPATH", homePath);
+        Environment.SetEnvironmentVariable("USERNAME", Path.GetFileName(interactive));
+        Log("user-profile=" + interactive);
+    }
+
+    static string? FindInteractiveProfile()
+    {
+        try
+        {
+            var explorer = Process.GetProcessesByName("explorer").FirstOrDefault(p => p.SessionId == Process.GetCurrentProcess().SessionId);
+            if (explorer == null) return null;
+            if (!OpenProcessToken(explorer.Handle, 0x0008, out IntPtr token)) return null;
+            try
+            {
+                GetTokenInformation(token, 1, IntPtr.Zero, 0, out uint needed);
+                IntPtr buf = Marshal.AllocHGlobal((int)needed);
+                try
+                {
+                    if (!GetTokenInformation(token, 1, buf, needed, out _)) return null;
+                    IntPtr sid = Marshal.ReadIntPtr(buf);
+                    var account = new System.Security.Principal.SecurityIdentifier(sid);
+                    string key = @"SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\" + account.Value;
+                    using var rk = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(key);
+                    return rk?.GetValue("ProfileImagePath") as string;
+                }
+                finally { Marshal.FreeHGlobal(buf); }
+            }
+            finally { CloseHandle(token); }
+        }
+        catch (Exception ex)
+        {
+            Log("user-profile-error " + ex.Message);
+            return null;
+        }
+    }
+
+    [DllImport("advapi32.dll", SetLastError = true)]
+    static extern bool OpenProcessToken(IntPtr processHandle, uint desiredAccess, out IntPtr tokenHandle);
+
+    [DllImport("advapi32.dll", SetLastError = true)]
+    static extern bool GetTokenInformation(IntPtr tokenHandle, int tokenInformationClass, IntPtr tokenInformation, uint tokenInformationLength, out uint returnLength);
+
+    static string BuildGrokArguments(string root, string sessionId, string model, string effort, string brief)
+    {
+        var parts = new List<string>
+        {
+            "--no-auto-update", "--no-alt-screen",
+            "--cwd", QuoteArg(root),
+            "--permission-mode", "plan",
+            "--session-id", sessionId,
+            "--model", QuoteArg(model),
+        };
+        if (effort.Length > 0)
+        {
+            parts.Add("--reasoning-effort");
+            parts.Add(effort);
+        }
+        parts.Add(QuoteArg(brief));
+        return string.Join(' ', parts);
+    }
+
+    static string QuoteArg(string value) => "\"" + value.Replace("\"", "\\\"") + "\"";
 
     static string? FindGrok()
     {

@@ -1,53 +1,24 @@
-using System.Text.Json;
-
 namespace PlanAgent;
 
 static class ModelsWebhook
 {
+    internal static Bobiverse.AgentBase.BaseAgent? Last { get; private set; }
+
     internal static bool TryFillMissing(ref string model, ref string context, ref string effort, string agentName)
     {
-        if (model.Length > 0 && context.Length > 0 && effort.Length > 0) return true;
-        string url = ResolveUrl();
-        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
-        string body = http.GetStringAsync(url).GetAwaiter().GetResult();
-        using var doc = JsonDocument.Parse(body);
-        if (!doc.RootElement.TryGetProperty("agents", out JsonElement agents) || agents.ValueKind != JsonValueKind.Array)
-            return false;
-        foreach (JsonElement row in agents.EnumerateArray())
-        {
-            string name = Str(row, "agent");
-            if (name.Length == 0) name = Str(row, "id");
-            if (!string.Equals(name, agentName, StringComparison.OrdinalIgnoreCase)) continue;
-            if (model.Length == 0) model = Str(row, "model");
-            if (context.Length == 0) context = Str(row, "context");
-            if (effort.Length == 0) effort = Str(row, "effort");
-            return model.Length > 0;
-        }
-        return false;
+        Last = Bobiverse.AgentBase.BaseAgent.Load(agentName);
+        if (Last == null) return false;
+        if (model.Length == 0) model = Last.Model;
+        if (context.Length == 0) context = Last.Context;
+        if (effort.Length == 0) effort = Last.Effort;
+        return model.Length > 0;
     }
 
-    static string ResolveUrl()
+    internal static string Brief(string fallback)
     {
-        string env = (Environment.GetEnvironmentVariable("BOB_MODELS_URL") ?? "").Trim();
-        if (env.Length > 0) return env;
-        string digest = (Environment.GetEnvironmentVariable("BOB_DIGEST_URL") ?? "").Trim();
-        if (digest.Length == 0)
-            digest = (Environment.GetEnvironmentVariable("BOB_DIGEST_REPORT_URL") ?? "").Trim();
-        if (digest.Length == 0) return "https://bob.ntsa.uk/bob/v1/models";
-        try
-        {
-            var u = new Uri(digest);
-            return u.GetLeftPart(UriPartial.Authority).TrimEnd('/') + "/bob/v1/models";
-        }
-        catch
-        {
-            return "https://bob.ntsa.uk/bob/v1/models";
-        }
-    }
-
-    static string Str(JsonElement row, string name)
-    {
-        if (!row.TryGetProperty(name, out JsonElement v)) return "";
-        return v.ValueKind == JsonValueKind.String ? (v.GetString() ?? "").Trim() : "";
+        if (Last?.EnabledMcps == null) return fallback;
+        string hosts = Last.HostsSentence();
+        if (hosts.Length == 0) hosts = "none";
+        return fallback.Replace("https://plan.ntsa.uk/mcp", hosts);
     }
 }
