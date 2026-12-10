@@ -4,6 +4,7 @@
 // Priority ERP/WCF/customer complexity. No code dependency on priority-mcp.
 using System.Diagnostics;
 using System.Reflection;
+using System.Text;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 
@@ -184,8 +185,9 @@ static class Program
         }
         string effort = Effort.ToLowerInvariant();
         if (effort != "low" && effort != "medium" && effort != "high") effort = "";
-        if (Context.Length > 0)
-            Console.WriteLine("context-not-passed: unsupported-by-cli context=" + Context);
+        int contextTokens = ContextTokens(Context);
+        if (contextTokens > 0)
+            Console.WriteLine("context-passed: context_window=" + contextTokens + " via=GROK_CONFIG");
 
         string? grok = FindGrok();
         if (grok is null)
@@ -353,6 +355,7 @@ static class Program
             psi.ArgumentList.Add(effort);
         }
         psi.ArgumentList.Add(brief);
+        ApplyGrokContext(psi, model, Context, effort);
         string label = "Starting Plan agent " + LauncherInformationalVersion();
         int cursor = -1;
         try { if (!Console.IsOutputRedirected) cursor = Console.CursorTop; } catch { }
@@ -456,6 +459,38 @@ static class Program
 
     [DllImport("advapi32.dll", SetLastError = true)]
     static extern bool GetTokenInformation(IntPtr tokenHandle, int tokenInformationClass, IntPtr tokenInformation, uint tokenInformationLength, out uint returnLength);
+
+    // Weights stores 256 and 512 for 256k and 512k. grok has no context argv;
+    // model.<id>.context_window in GROK_CONFIG is the per-process window.
+    static int ContextTokens(string label)
+    {
+        if (!int.TryParse((label ?? "").Trim(), out int n) || n <= 0) return 0;
+        return n < 1000 ? n * 1000 : n;
+    }
+
+    static void ApplyGrokContext(ProcessStartInfo psi, string model, string context, string effort)
+    {
+        int tokens = ContextTokens(context);
+        string mid = (model ?? "").Trim().Replace("\\", "").Replace("\"", "");
+        if (mid.Length == 0 || tokens <= 0) return;
+        string eff = (effort ?? "").Trim().ToLowerInvariant();
+        var json = new StringBuilder();
+        json.Append("{\"model\":{\"");
+        json.Append(mid);
+        json.Append("\":{\"context_window\":");
+        json.Append(tokens);
+        json.Append("}},\"models\":{\"default\":\"");
+        json.Append(mid);
+        json.Append('"');
+        if (eff is "low" or "medium" or "high")
+        {
+            json.Append(",\"default_reasoning_effort\":\"");
+            json.Append(eff);
+            json.Append('"');
+        }
+        json.Append("}}");
+        psi.Environment["GROK_CONFIG"] = json.ToString();
+    }
 
     static string BuildGrokArguments(string root, string sessionId, string model, string effort, string brief)
     {
