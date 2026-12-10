@@ -202,6 +202,8 @@ static class Program
             return 4;
         }
 
+        EnsureMcps(grok, ModelsWebhook.Last);
+
         var sessionId = Guid.NewGuid().ToString("D");
         string grokArgs = BuildGrokArguments(root, sessionId, Model, effort, ModelsWebhook.Brief(OpeningBrief));
 
@@ -224,6 +226,85 @@ static class Program
         Environment.SetEnvironmentVariable("GROK_AGENT_HOST_RUNTIME_DIR", runtime);
         Log("runtime=" + runtime);
         return StartGrokSameConsole(grok, root, sessionId, Model, effort, ModelsWebhook.Brief(OpeningBrief));
+    }
+
+    static void EnsureMcps(string grok, Bobiverse.AgentBase.BaseAgent? row)
+    {
+        var ids = row?.EnabledMcps;
+        if (ids == null) return;
+        foreach (string id in ids)
+        {
+            if (!Bobiverse.AgentBase.BaseAgent.McpHosts.TryGetValue(id, out string? url))
+                continue;
+            string name = id.ToLowerInvariant() switch
+            {
+                "plan-mcp" => "plan",
+                "priority-mcp" => "priority-catalog",
+                "bob-mcp" => "skill-dag",
+                "jeeves-mcp" => "jeeves",
+                _ => "",
+            };
+            if (name.Length == 0) continue;
+            if (DryRun)
+            {
+                Console.WriteLine("would run: grok mcp add --transport http " + name + " " + url);
+                continue;
+            }
+            var (rc, output, _) = Spin("mcp " + name, () => RunCaptured(grok, "mcp", "list"));
+            if (rc == 0 && output.Contains(url, StringComparison.OrdinalIgnoreCase))
+                continue;
+            Spin("mcp " + name, () => RunCaptured(grok, "mcp", "add", "--transport", "http", name, url));
+        }
+    }
+
+    static (int rc, string stdout, string stderr) RunCaptured(string exe, params string[] args)
+    {
+        var psi = new ProcessStartInfo(exe)
+        {
+            UseShellExecute = false,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            CreateNoWindow = true,
+        };
+        foreach (string a in args) psi.ArgumentList.Add(a);
+        using var p = Process.Start(psi);
+        if (p == null) return (1, "", "did not start");
+        var so = p.StandardOutput.ReadToEndAsync();
+        var se = p.StandardError.ReadToEndAsync();
+        if (!p.WaitForExit(120_000))
+        {
+            try { p.Kill(entireProcessTree: true); } catch { }
+            return (-1, "", "timeout");
+        }
+        string stdout = "";
+        string stderr = "";
+        try { stdout = so.Result; } catch { }
+        try { stderr = se.Result; } catch { }
+        return (p.ExitCode, stdout, stderr);
+    }
+
+    static T Spin<T>(string label, Func<T> work)
+    {
+        if (Console.IsOutputRedirected) return work();
+        using var stop = new CancellationTokenSource();
+        var spin = new Thread(() =>
+        {
+            int i = 0;
+            char[] frames = ['|', '/', '-', '\\'];
+            while (!stop.IsCancellationRequested)
+            {
+                try { Console.Write("\r" + label + " " + frames[i++ % frames.Length]); } catch { return; }
+                Thread.Sleep(80);
+            }
+        }) { IsBackground = true };
+        spin.Start();
+        try { return work(); }
+        finally
+        {
+            stop.Cancel();
+            if (spin.IsAlive) spin.Join(TimeSpan.FromSeconds(1));
+            try { Console.Write("\r" + new string(' ', label.Length + 4) + "\r"); } catch { }
+        }
     }
 
     static void PrintMcps(Bobiverse.AgentBase.BaseAgent? row)
