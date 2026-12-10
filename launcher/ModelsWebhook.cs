@@ -16,8 +16,7 @@ static class ModelsWebhook
 
     internal static string Brief(string fallback)
     {
-        if (Last?.EnabledMcps == null) return fallback;
-        string hosts = Last.HostsSentence();
+        string hosts = Last?.HostsSentence() ?? "";
         if (hosts.Length == 0) hosts = "none";
         return fallback.Replace("https://plan.ntsa.uk/mcp", hosts);
     }
