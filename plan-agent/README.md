@@ -2,7 +2,7 @@
 
 Imported from `SimonBarnett/bobiverse` (`bob/agents/plan/**` +
 `bob/.grok/skills/bobiverse-bob-plan/**`) for revendoring into
-skills-visionary (FR #152 / Si 2026-11-21).
+plan-mcp (FR #152 / Si 2026-11-21).
 
 See `SOURCE_SHA.txt` for the bobiverse commit. CI:
 `.github/workflows/build-plan-agent.yml` (windows-latest: pytest,

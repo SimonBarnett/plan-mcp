@@ -26,5 +26,5 @@ def test_fr113_amplify_harvest_log_spellings():
     assert "apps/mcp-catalog/tests/amplify-hosting.test.mjs" in raw
     assert "apps/mcp-catalog/scripts/smoke-mcp-live.mjs" in raw
     assert "apps/mcp-catalog/tests/smoke-live.test.mjs" in raw
-    assert "## 2026-11-20 - FR #84 Amplify deploy contract for plan.ntsa.uk" in raw
-    assert "## 2026-11-20 - FR #86 smoke:live against plan.ntsa.uk" in raw
+    assert "## 2026-11-20 - FR #84 Amplify deploy contract for plan-mcp.ntsa.uk" in raw
+    assert "## 2026-11-20 - FR #86 smoke:live against plan-mcp.ntsa.uk" in raw

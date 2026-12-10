@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "docs" / "vendor-contract-bob-ear.md"
 JSON = ROOT / "docs" / "vendor" / "plan-agent-bob-ear.json"
 MSI = (
-    "https://github.com/SimonBarnett/skills-visionary/"
+    "https://github.com/SimonBarnett/plan-mcp/"
     "releases/latest/download/PlanAgent.msi"
 )
 
@@ -23,7 +23,7 @@ def test_fr143_vendor_contract_doc_exists():
     assert "PlanAgent.exe" in text
     assert MSI in text
     assert "plan-v" in text
-    assert "https://plan.ntsa.uk" in text
+    assert "https://plan-mcp.ntsa.uk" in text
     assert "contract version" in text.lower() or "Contract version" in text
 
 
@@ -36,8 +36,8 @@ def test_fr143_vendor_contract_json_urls_and_version():
     assert "BOB-49" in data.get("consumers", [])
     urls = data.get("urls") or {}
     assert urls.get("msi_latest") == MSI
-    assert urls.get("landing") == "https://plan.ntsa.uk"
-    assert urls.get("mcp") == "https://plan.ntsa.uk/mcp"
+    assert urls.get("landing") == "https://plan-mcp.ntsa.uk"
+    assert urls.get("mcp") == "https://plan-mcp.ntsa.uk/mcp"
     assert data.get("exe") == "PlanAgent.exe"
     assert data.get("msi") == "PlanAgent.msi"
     assert data.get("docs_path") == "docs/vendor-contract-bob-ear.md"

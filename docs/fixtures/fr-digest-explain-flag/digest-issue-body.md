@@ -13,7 +13,7 @@ vision context and a Digest flag. Out of scope: implementing child FRs in
 the digest ticket itself.
 
 **Docs:** docs/feature-request-fr-digest-explain-flag-2026-11-23.md
-**Vision pack:** https://github.com/SimonBarnett/skills-visionary/blob/main/docs/feature-request-fr-digest-explain-flag-2026-11-23.md
+**Vision pack:** https://github.com/SimonBarnett/plan-mcp/blob/main/docs/feature-request-fr-digest-explain-flag-2026-11-23.md
 **Index:** docs/fr-index-fr-digest-go-gate-2026-11-21.md
 
 Digest go-gate for this batch. Children are not assignable until this

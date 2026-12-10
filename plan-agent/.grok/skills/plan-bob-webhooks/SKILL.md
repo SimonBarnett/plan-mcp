@@ -117,7 +117,7 @@ python tools/bob_git_hook.py SimonBarnett/<name> --replay-missed
 
 ## Secret handling
 
-Fleet hooks (agentic_build, agentic_irc, AgentMonitor, skills-visionary)
+Fleet hooks (agentic_build, agentic_irc, AgentMonitor, plan-mcp)
 carry **no** webhook secret; the `/bob/v1/git` receiver does not check
 HMAC. Match that. `--secret-file <path>` exists only for a future signed
 receiver. The value is read from the file and never printed. Never type

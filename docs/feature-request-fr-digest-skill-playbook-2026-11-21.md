@@ -1,6 +1,6 @@
 # Feature request: Visionary skill: digest go-gate playbook
 
-**Repo:** SimonBarnett/skills-visionary
+**Repo:** SimonBarnett/plan-mcp
 **ID:** VIS-G3
 **Date:** 2026-11-21
 **Theme:** FR digest go-gate: Plan digest on hold + Jeeves unhold-releases + CI fail open children
@@ -32,7 +32,7 @@ LOCKED
 
 ## Stack
 
-Existing SimonBarnett/skills-visionary stack (public GitHub, no new SaaS).
+Existing SimonBarnett/plan-mcp stack (public GitHub, no new SaaS).
 
 Why: smallest shippable FR.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FR #81: rebuild docs/skill-sources/skills-visionary/_dag from .grok/skills.
+"""FR #81: rebuild docs/skill-sources/plan-mcp/_dag from .grok/skills.
 
 Also refreshes apps/mcp-catalog/catalog/<id>/{meta.json,SKILL.md} mirrors.
 .source of truth remains .grok/skills.
@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_ROOT = ROOT / ".grok" / "skills"
 CATALOG_ROOT = ROOT / "apps" / "mcp-catalog" / "catalog"
-DAG_DIR = ROOT / "docs" / "skill-sources" / "skills-visionary" / "_dag"
+DAG_DIR = ROOT / "docs" / "skill-sources" / "plan-mcp" / "_dag"
 
 # Logical depends_on (frontmatter is empty; orchestrator prose defines these)
 DEPENDS = {
@@ -153,8 +153,8 @@ def main() -> None:
     dag = {
         "version": 1,
         "built": built,
-        "repo": "SimonBarnett/skills-visionary",
-        "lessonsRoot": "docs/skill-sources/skills-visionary",
+        "repo": "SimonBarnett/plan-mcp",
+        "lessonsRoot": "docs/skill-sources/plan-mcp",
         "nodeCount": len(nodes),
         "edgeCount": len(edges),
         "defaults": {"maxSkills": 8, "maxBytes": 24000},
@@ -164,7 +164,7 @@ def main() -> None:
     index = {
         "version": 1,
         "built": built,
-        "note": "Slim index for skills-visionary plan DAG (FR #81).",
+        "note": "Slim index for plan-mcp plan DAG (FR #81).",
         "nodeCount": len(nodes),
         "defaults": dag["defaults"],
         "nodes": [

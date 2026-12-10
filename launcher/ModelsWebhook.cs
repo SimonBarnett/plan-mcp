@@ -18,6 +18,6 @@ static class ModelsWebhook
     {
         string hosts = Last?.HostsSentence() ?? "";
         if (hosts.Length == 0) hosts = "none";
-        return fallback.Replace("https://plan.ntsa.uk/mcp", hosts);
+        return fallback.Replace("https://plan-mcp.ntsa.uk/mcp", hosts);
     }
 }

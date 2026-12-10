@@ -1,5 +1,5 @@
 /**
- * VIS-08 / FR #140: plan.ntsa.uk landing + downloads page link PlanAgent.msi.
+ * VIS-08 / FR #140: plan-mcp.ntsa.uk landing + downloads page link PlanAgent.msi.
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = path.resolve(appRoot, '..', '..');
 const MSI =
-  'https://github.com/SimonBarnett/skills-visionary/releases/latest/download/PlanAgent.msi';
+  'https://github.com/SimonBarnett/plan-mcp/releases/latest/download/PlanAgent.msi';
 
 test('lib/downloads exports PlanAgent.msi href', () => {
   const src = fs.readFileSync(path.join(appRoot, 'lib', 'downloads.ts'), 'utf8');
@@ -23,7 +23,7 @@ test('landing page exposes MSI download link', () => {
   assert.match(page, /Downloads/);
   assert.match(page, /PlanAgent\.msi/);
   assert.match(page, /PLAN_AGENT_MSI_HREF|releases\/latest\/download\/PlanAgent\.msi/);
-  assert.match(page, /href=\"\/downloads\"|href=\{\s*[\"']\/downloads[\"']\s*\}|\"\/downloads\"/);
+  assert.match(page, /https:\/\/bob\.ntsa\.uk\/downloads/);
 });
 
 test('downloads page links MSI', () => {

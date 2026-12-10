@@ -27,12 +27,12 @@ def test_fr244_rejects_foreign_child_missing_qualified_depends():
             "digest": {
                 "repo": "SimonBarnett/bobiverse",
                 "number": 9856,
-                "body": "| SimonBarnett/skills-visionary#243 |\n",
+                "body": "| SimonBarnett/plan-mcp#243 |\n",
             },
             "children": [
                 {
                     "id": "fr-e",
-                    "repo": "SimonBarnett/skills-visionary",
+                    "repo": "SimonBarnett/plan-mcp",
                     "number": 243,
                     "depends_on": "#9856",
                     "body": "Depends-on: #9856\n",
@@ -50,19 +50,19 @@ def test_fr244_rejects_false_chain_without_order_reason():
             "digest": {
                 "repo": "SimonBarnett/bobiverse",
                 "number": 10,
-                "body": "| SimonBarnett/skills-visionary#1 |\n| SimonBarnett/skills-visionary#2 |\n",
+                "body": "| SimonBarnett/plan-mcp#1 |\n| SimonBarnett/plan-mcp#2 |\n",
             },
             "children": [
                 {
                     "id": "a",
-                    "repo": "SimonBarnett/skills-visionary",
+                    "repo": "SimonBarnett/plan-mcp",
                     "number": 1,
                     "depends_on": "SimonBarnett/bobiverse#10",
                     "body": "Depends-on: SimonBarnett/bobiverse#10\n",
                 },
                 {
                     "id": "b",
-                    "repo": "SimonBarnett/skills-visionary",
+                    "repo": "SimonBarnett/plan-mcp",
                     "number": 2,
                     "depends_on": "SimonBarnett/bobiverse#10, #1",
                     "body": "Depends-on: SimonBarnett/bobiverse#10, #1\n",
@@ -80,24 +80,24 @@ def test_fr244_allows_chain_with_sequencing_stamp():
             "digest": {
                 "repo": "SimonBarnett/bobiverse",
                 "number": 10,
-                "body": "| SimonBarnett/skills-visionary#1 |\n| SimonBarnett/skills-visionary#2 |\n",
+                "body": "| SimonBarnett/plan-mcp#1 |\n| SimonBarnett/plan-mcp#2 |\n",
             },
             "children": [
                 {
                     "id": "a",
-                    "repo": "SimonBarnett/skills-visionary",
+                    "repo": "SimonBarnett/plan-mcp",
                     "number": 1,
                     "depends_on": "SimonBarnett/bobiverse#10",
                     "body": "Depends-on: SimonBarnett/bobiverse#10\n",
                 },
                 {
                     "id": "b",
-                    "repo": "SimonBarnett/skills-visionary",
+                    "repo": "SimonBarnett/plan-mcp",
                     "number": 2,
-                    "depends_on": "SimonBarnett/bobiverse#10, SimonBarnett/skills-visionary#1",
+                    "depends_on": "SimonBarnett/bobiverse#10, SimonBarnett/plan-mcp#1",
                     "body": (
                         "Depends-on: SimonBarnett/bobiverse#10, "
-                        "SimonBarnett/skills-visionary#1\n"
+                        "SimonBarnett/plan-mcp#1\n"
                         "**Sequencing (intra-batch):** B needs A park checker first.\n"
                     ),
                 },
@@ -141,8 +141,8 @@ def test_fr244_fixture_pack_shapes():
     assert parallel["digest"]["repo"] == "SimonBarnett/bobiverse"
     assert any(
         "/" in str(c.get("repo") or "")
-        and "skills-visionary" in str(c.get("repo"))
+        and "plan-mcp" in str(c.get("repo"))
         for c in parallel["children"]
     )
     body = _text(FIXTURE / "digest-body-parallel.md")
-    assert "SimonBarnett/skills-visionary#243" in body
+    assert "SimonBarnett/plan-mcp#243" in body

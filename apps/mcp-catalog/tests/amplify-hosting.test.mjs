@@ -1,5 +1,5 @@
 /**
- * FR-G: Amplify deploy contract for plan.ntsa.uk (amplify.yml + docs).
+ * FR-G: Amplify deploy contract for plan-mcp.ntsa.uk (amplify.yml + docs).
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

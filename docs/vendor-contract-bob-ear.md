@@ -1,6 +1,6 @@
 # Vendor contract: Plan Agent for bob-ear (VIS-09)
 
-**Repo:** `SimonBarnett/skills-visionary`  
+**Repo:** `SimonBarnett/plan-mcp`  
 **Consumers:** bobiverse **BOB-44** (tray starts Plan exe), **BOB-49** (bob-ear MSI includes Plan build)  
 **Product display name:** Plan Agent  
 **Contract version:** `1.0.0`  
@@ -14,7 +14,7 @@ download hosts or exe names in tray/MSI work.
 | Field | Value |
 |-------|-------|
 | Product | Plan Agent |
-| Vendor repo | `SimonBarnett/skills-visionary` |
+| Vendor repo | `SimonBarnett/plan-mcp` |
 | Windows exe (product binary) | `PlanAgent.exe` (launcher publish; embeds `plan-gantt.ico`, FR #281) |
 | Windows installer | `PlanAgent.msi` (VIS-07) |
 | Release tag prefix | `plan-v*` (example: `plan-v1.0.0`) |
@@ -25,18 +25,18 @@ download hosts or exe names in tray/MSI work.
 
 | Role | URL |
 |------|-----|
-| Landing | `https://plan.ntsa.uk` |
-| Downloads page | `https://plan.ntsa.uk/downloads` |
-| MCP | `https://plan.ntsa.uk/mcp` |
-| Latest MSI | `https://github.com/SimonBarnett/skills-visionary/releases/latest/download/PlanAgent.msi` |
-| Latest MSI sha256 | `https://github.com/SimonBarnett/skills-visionary/releases/latest/download/PlanAgent.msi.sha256` |
-| Release notes | `https://github.com/SimonBarnett/skills-visionary/releases/latest` |
-| GitHub source | `https://github.com/SimonBarnett/skills-visionary` |
+| Landing | `https://plan-mcp.ntsa.uk` |
+| Downloads page | `https://plan-mcp.ntsa.uk/downloads` |
+| MCP | `https://plan-mcp.ntsa.uk/mcp` |
+| Latest MSI | `https://github.com/SimonBarnett/plan-mcp/releases/latest/download/PlanAgent.msi` |
+| Latest MSI sha256 | `https://github.com/SimonBarnett/plan-mcp/releases/latest/download/PlanAgent.msi.sha256` |
+| Release notes | `https://github.com/SimonBarnett/plan-mcp/releases/latest` |
+| GitHub source | `https://github.com/SimonBarnett/plan-mcp` |
 
 Pinned tag download (when a release exists):
 
 ```text
-https://github.com/SimonBarnett/skills-visionary/releases/download/<tag>/PlanAgent.msi
+https://github.com/SimonBarnett/plan-mcp/releases/download/<tag>/PlanAgent.msi
 ```
 
 Replace `<tag>` with a published `plan-v*` tag. Prefer the `latest` URL above
@@ -63,7 +63,7 @@ the contract path is still this document (VIS-07 publishes the asset).
 4. **No tokens:** Plan exe shows no-token dialog and quits (VIS-03 /
    EXIT_OUT_OF_FUEL=10) when fuel is empty.
 5. **Harvest:** Plan how-to-plan lessons stay on
-   `-Repo SimonBarnett/skills-visionary` (VIS-05); never how-to-plan to
+   `-Repo SimonBarnett/plan-mcp` (VIS-05); never how-to-plan to
    bobiverse.
 
 ## Machine-readable twin

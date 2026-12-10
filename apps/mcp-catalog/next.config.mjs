@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const PLAN_AGENT_MSI_HREF =
-  'https://github.com/SimonBarnett/skills-visionary/releases/latest/download/PlanAgent.msi';
+  'https://github.com/SimonBarnett/plan-mcp/releases/latest/download/PlanAgent.msi';
 
 const nextConfig = {
   reactStrictMode: true,

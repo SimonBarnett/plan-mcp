@@ -7,7 +7,7 @@
     <AssemblyName>PlanAgent</AssemblyName>
     <RootNamespace>PlanAgent</RootNamespace>
     <Product>Plan Agent launcher</Product>
-    <Company>SimonBarnett/skills-visionary</Company>
+    <Company>SimonBarnett/plan-mcp</Company>
     <Version>1.0.0</Version>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>

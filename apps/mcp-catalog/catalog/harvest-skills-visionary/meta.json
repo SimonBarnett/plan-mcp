@@ -1,7 +1,7 @@
 {
   "name": "harvest-skills-visionary",
   "title": "harvest skills visionary",
-  "description": "Promote visionary playbooks into SimonBarnett/skills-visionary .grok/skills on GitHub. Use when the visionary intake procedure changes, or the user says harvest visionary, harvest skills-visionary, or /harvest-skills-visionary. Do not harve",
+  "description": "CAST IRON: /harvest files issues, feature requests, skills, and tools through Bob intake for SimonBarnett/plan-mcp. When other agent MCPs are loaded, /harvest also runs each of their harvest skills. Use for harvest visionary, harvest plan-m",
   "version": "1.0.0",
   "topic": "harvest",
   "source": ".grok/skills/harvest-skills-visionary/SKILL.md"

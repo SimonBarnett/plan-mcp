@@ -1,12 +1,12 @@
 # Depends-on grammar (Plan stamps)
 
-**Repo:** SimonBarnett/skills-visionary  
+**Repo:** SimonBarnett/plan-mcp  
 **ID:** VIS-D1 / FR #147  
 **Skill:** `.grok/skills/visionary/SKILL.md`
 
 Plan seats stamp FR preconditions on GitHub issue bodies so Jeeves can
 skip offer until those issues are closed. This grammar applies to
-**any SimonBarnett product repo** (bobiverse, skills-visionary,
+**any SimonBarnett product repo** (bobiverse, plan-mcp,
 priority-mcp, a-search, and other SimonBarnett products) — not
 bobiverse-only.
 

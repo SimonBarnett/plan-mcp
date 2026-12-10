@@ -14,13 +14,13 @@ const mock = fs.readFileSync(
   'utf8',
 );
 
-test('landing names Plan Agent and plan.ntsa.uk/mcp', () => {
+test('landing names Plan Agent and plan-mcp.ntsa.uk/mcp', () => {
   assert.match(page, /Plan Agent/);
   assert.match(page, /plan\.ntsa\.uk|mcpUrl|\/mcp/);
   assert.match(page, /list_catalog/);
   assert.match(page, /get_skill/);
   assert.match(page, /bob\.ntsa\.uk/);
-  assert.match(page, /github\.com\/SimonBarnett\/skills-visionary/);
+  assert.match(page, /github\.com\/SimonBarnett\/plan-mcp/);
 });
 
 test('landing has empty and error UX branches', () => {
@@ -29,6 +29,6 @@ test('landing has empty and error UX branches', () => {
 });
 
 test('mock wireframe still documents MCP URL', () => {
-  assert.match(mock, /https:\/\/plan\.ntsa\.uk\/mcp/);
+  assert.match(mock, /https:\/\/plan-mcp\.ntsa\.uk\/mcp/);
   assert.match(mock, /Plan Agent/);
 });

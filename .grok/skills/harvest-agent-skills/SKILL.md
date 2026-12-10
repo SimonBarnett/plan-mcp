@@ -6,7 +6,7 @@ description: >
   harvest skills, CAST IRON harvest, honesty box, skill book foundation,
   learned a procedure, hourly skill check, /harvest-agent-skills. Prefer
   deterministic scripts over LLM reasoning. Does not dispatch product builds.
-github: https://github.com/SimonBarnett/skills-visionary
+github: https://github.com/SimonBarnett/plan-mcp
 ---
 
 # Harvest agent skills (honesty box)
@@ -25,7 +25,7 @@ Empty harvest only when nothing new and nothing broken.
 
 ## Home GitHub (required on every harvest skill)
 
-**This skill's home:** `https://github.com/SimonBarnett/skills-visionary`
+**This skill's home:** `https://github.com/SimonBarnett/plan-mcp`
 
 Every skill book ships this foundation skill (or a repo-local twin). The twin's
 frontmatter `github:` MUST name the public repo that owns that book.
@@ -35,7 +35,7 @@ frontmatter `github:` MUST name the public repo that owns that book.
 | IRC wire, Jeeves, talk seats, SEAL, moot, file, dumb, Ergo, Watch-Bobiverse | `SimonBarnett/agentic_irc` | `.grok/skills/harvest-agent-skills/SKILL.md` |
 | Fleet / build / MRB / Bob jobs / TipForm | `SimonBarnett/agentic_build` | `.grok/skills/harvest-agent-skills/SKILL.md` |
 | MUD / Discworld | `SimonBarnett/mud-skill` | `.grok/skills/harvest-agent-skills/SKILL.md` |
-| Visionary / new-product strategy / Plan git helpers | `SimonBarnett/skills-visionary` | `.grok/skills/harvest-agent-skills/SKILL.md` |
+| Visionary / new-product strategy / Plan git helpers | `SimonBarnett/plan-mcp` | `.grok/skills/harvest-agent-skills/SKILL.md` |
 | Design UAT | `SimonBarnett/bob-design-uat` | `.grok/skills/harvest-agent-skills/SKILL.md` |
 | Club Madeira Awin connector | `SimonBarnett/club-madeira-awin-connector` | `.grok/skills/harvest-agent-skills/SKILL.md` |
 | Club Madeira affiliate onboarding (dual gate, GUID, DNS TXT) | `SimonBarnett/club-madeira-onboarding` | `.grok/skills/harvest-agent-skills/SKILL.md` |

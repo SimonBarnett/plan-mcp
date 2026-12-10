@@ -206,5 +206,5 @@ the app grant. A human fork-PR still opens without a collaborator invite.
 
 ## FR #42: harvest repo for Plan process
 
-How-to-plan harvest / intake examples use `-Repo SimonBarnett/skills-visionary`.
+How-to-plan harvest / intake examples use `-Repo SimonBarnett/plan-mcp`.
 Do not cite `-Repo SimonBarnett/bobiverse` for Plan playbooks (fleet tooling only).

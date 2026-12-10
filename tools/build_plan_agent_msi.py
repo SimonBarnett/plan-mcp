@@ -1,6 +1,6 @@
 """VIS-07: write a standalone PlanAgent.msi (Windows Installer database).
 
-Not a GitHub Release and not a plan.ntsa.uk upload. Those are the publish
+Not a GitHub Release and not a plan-mcp.ntsa.uk upload. Those are the publish
 step. This is the MSI the release asset is built from.
 """
 from __future__ import annotations

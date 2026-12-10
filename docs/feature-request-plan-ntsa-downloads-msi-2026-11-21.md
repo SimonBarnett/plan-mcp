@@ -1,6 +1,6 @@
-# Feature request: plan.ntsa.uk downloads: Plan MSI
+# Feature request: plan-mcp.ntsa.uk downloads: Plan MSI
 
-**Repo:** `SimonBarnett/skills-visionary`  
+**Repo:** `SimonBarnett/plan-mcp`  
 **ID:** `VIS-08`  
 **Phase:** `P4`  
 **Date:** 2026-11-21  
@@ -12,7 +12,7 @@
 
 ## Objective
 
-Deliver exactly one acceptance slice: **plan.ntsa.uk downloads: Plan MSI**.
+Deliver exactly one acceptance slice: **plan-mcp.ntsa.uk downloads: Plan MSI**.
 
 LOCKED
 
@@ -20,7 +20,7 @@ LOCKED
 
 | id | metric | target | how measured | fail-when |
 |----|--------|--------|--------------|-----------|
-| S1 | Landing exposes MSI | Downloads page links MSI | Fetch https://plan.ntsa.uk HTML/docs | No download link |
+| S1 | Landing exposes MSI | Downloads page links MSI | Fetch https://plan-mcp.ntsa.uk HTML/docs | No download link |
 
 LOCKED
 
@@ -28,13 +28,13 @@ LOCKED
 
 Primary: website
 
-Hybrid note: anti-omnibus slice of theme `Bob ear systray Agents/Workers/Weights + models webhook`; reuse existing SimonBarnett/skills-visionary product surface.
+Hybrid note: anti-omnibus slice of theme `Bob ear systray Agents/Workers/Weights + models webhook`; reuse existing SimonBarnett/plan-mcp product surface.
 
 LOCKED
 
 ## Stack
 
-Default: existing SimonBarnett/skills-visionary stack (Windows fleet, public GitHub, bob intake). This slice does not invent SaaS hosts or secrets.
+Default: existing SimonBarnett/plan-mcp stack (Windows fleet, public GitHub, bob intake). This slice does not invent SaaS hosts or secrets.
 
 Why: smallest shippable FR for anti-omnibus park.
 
@@ -45,7 +45,7 @@ LOCKED
 ## Architecture
 
 ```
-theme brief -> VIS-08 slice -> SimonBarnett/skills-visionary change surface
+theme brief -> VIS-08 slice -> SimonBarnett/plan-mcp change surface
 depends: VIS-07
 ```
 

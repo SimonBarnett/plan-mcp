@@ -25,7 +25,7 @@ description: >
 > 4. Never put a token, password, SASL/NickServ secret, key or private hostname in a filing, a skill or a log.
 
 
-TipForm **Plan** seats load **skills-visionary only**. This skill is the
+TipForm **Plan** seats load **plan-mcp only**. This skill is the
 self-contained bridge that used to live inside `agentic_build`
 `bob-spec-intake` (create + webhook + Cursor app). Fleet build/IRC jobs
 stay in their packs; Plan does not install them.
@@ -133,7 +133,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\Grant-CursorGitHubApp.
 
 These playbooks were harvested from `agentic_build` (and webhook URL
 docs shared with `agentic_irc` / bobiverse). Changes land as PRs on
-`SimonBarnett/skills-visionary` via `harvest-skills-visionary`. Do not
+`SimonBarnett/plan-mcp` via `harvest-skills-visionary`. Do not
 leave Plan-only git setup only in `~/.grok/skills`.
 
 ## Do not

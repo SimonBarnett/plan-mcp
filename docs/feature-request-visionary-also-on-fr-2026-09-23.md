@@ -1,6 +1,6 @@
 # FR: visionary should also run on feature requests
 
-https://github.com/SimonBarnett/skills-visionary/issues/2
+https://github.com/SimonBarnett/plan-mcp/issues/2
 
 Simon: "Should als be on FR" (also on FR). Empty body. Existing A3 says FRs skip visionary.
 

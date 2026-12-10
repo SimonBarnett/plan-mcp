@@ -1,6 +1,6 @@
 # VIS-04 / FR #141 evidence
 
-Plan seat start loads skills from `https://plan.ntsa.uk/mcp`.
+Plan seat start loads skills from `https://plan-mcp.ntsa.uk/mcp`.
 
 `tools/plan_seat_mcp.py` posts JSON-RPC `initialize`, then `tools/call` `list_catalog`, then `tools/call` `get_skill` for one catalog name.
 

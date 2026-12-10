@@ -394,7 +394,7 @@ static class Program
     static void Help()
     {
         Console.WriteLine("""
-            PlanAgent.exe - Plan agent launcher (skills-visionary FR #153)
+            PlanAgent.exe - Plan agent launcher (plan-mcp FR #153)
 
             Usage:
               PlanAgent.exe [--root <dir>] [--smoke] [--dry-run]
@@ -417,7 +417,7 @@ static class Program
     // Interactive start prompt. The seat must see this before it can open a file.
     internal const string OpeningBrief =
         "You are the Plan agent. Load skills only from connected MCPs, "
-        + "https://plan.ntsa.uk/mcp list_catalog then get_skill visionary. "
+        + "https://plan-mcp.ntsa.uk/mcp list_catalog then get_skill visionary. "
         + "Do not read a local git clone, ~/.grok/skills, or any SKILL.md on disk. "
         + "If the catalog is down, stop. Do not fall back to a clone. "
         + "Then ask ONE multiple-choice card and wait: building something new, "

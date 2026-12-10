@@ -205,7 +205,7 @@ def test_skills_gate_first_push_on_verified_hook():
 
 
 def test_fr19_plan_enable_prs_and_label_before_issue():
-    """skills-visionary#19: allow PRs + feature-request label before first issue."""
+    """plan-mcp#19: allow PRs + feature-request label before first issue."""
     enable = (ROOT / ".grok/skills/plan-enable-prs/SKILL.md").read_text(encoding="utf-8")
     orch = (ROOT / ".grok/skills/plan-git-from-plan/SKILL.md").read_text(encoding="utf-8")
     assert "feature-request" in enable
@@ -251,7 +251,7 @@ def test_skills_permit_prs_and_feature_request_label_before_issue():
     assert "exit 0" in hooks or "exits 0" in hooks
 
 
-# --- MRB hostile additions (skills-visionary#18) ---
+# --- MRB hostile additions (plan-mcp#18) ---
 
 
 def test_mrb_inactive_hook_is_drift_and_patched():
