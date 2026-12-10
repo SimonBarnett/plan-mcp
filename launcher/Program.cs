@@ -149,11 +149,33 @@ static class Program
             return 0;
         }
 
-        try { ModelsWebhook.TryFillMissing(ref Model, ref Context, ref Effort, "Plan"); }
+        try
+        {
+            using var stop = new CancellationTokenSource();
+            var spin = new Thread(() =>
+            {
+                int i = 0;
+                char[] frames = ['|', '/', '-', '\\'];
+                while (!stop.IsCancellationRequested)
+                {
+                    Console.Write("\r" + frames[i++ % frames.Length] + " models");
+                    Thread.Sleep(80);
+                }
+            }) { IsBackground = true };
+            if (!Console.IsOutputRedirected) spin.Start();
+            try { ModelsWebhook.TryFillMissing(ref Model, ref Context, ref Effort, "Plan"); }
+            finally
+            {
+                stop.Cancel();
+                if (spin.IsAlive) spin.Join(TimeSpan.FromSeconds(1));
+                if (!Console.IsOutputRedirected) Console.Write("\r          \r");
+            }
+        }
         catch (Exception ex)
         {
             Console.Error.WriteLine("models webhook: " + ex.Message);
         }
+        PrintMcps(ModelsWebhook.Last);
         Console.WriteLine($"settings model={Model} context={Context} effort={Effort} source=models-webhook");
         if (Model.Length == 0)
         {
@@ -192,7 +214,7 @@ static class Program
             return 0;
         }
 
-        Console.WriteLine("Starting Plan agent...");
+        Console.WriteLine("Starting Plan agent " + LauncherBannerVersion() + " in this console...");
         // The tray keeps the LocalSystem environment (USERNAME=MACHINE$, USERPROFILE=systemprofile)
         // even when the token is the interactive user. Grok then cannot read the policy lock there.
         UseInteractiveProfile();
@@ -201,81 +223,55 @@ static class Program
         Directory.CreateDirectory(Path.GetDirectoryName(runtime)!);
         Environment.SetEnvironmentVariable("GROK_AGENT_HOST_RUNTIME_DIR", runtime);
         Log("runtime=" + runtime);
-        return StartGrokNewConsole(grok, root, grokArgs, sessionId);
+        return StartGrokSameConsole(grok, root, sessionId, Model, effort, ModelsWebhook.Brief(OpeningBrief));
     }
 
-    // The tray is windowless. Inheriting its std handles makes grok exit 1 at once.
-    // CREATE_NEW_CONSOLE and no handle inheritance gives grok its own window.
-    static int StartGrokNewConsole(string grok, string workDir, string grokArgs, string sessionId)
+    static void PrintMcps(Bobiverse.AgentBase.BaseAgent? row)
     {
-        var si = new STARTUPINFO();
-        si.cb = Marshal.SizeOf<STARTUPINFO>();
-        si.lpTitle = "Plan";
-        // One console: cmd hosts grok. If grok exits, the window stays and shows the code.
-        string bat = Path.Combine(@"C:\ai\bob\run", "plan-grok.cmd");
-        Directory.CreateDirectory(@"C:\ai\bob\run");
-        File.WriteAllText(bat, "@echo off\r\n" + QuoteArg(grok) + " " + grokArgs + "\r\necho grok-exit %ERRORLEVEL%\r\npause\r\n");
-        string cmd = "cmd.exe /c " + QuoteArg(bat);
-        if (!CreateProcess(null, cmd, IntPtr.Zero, IntPtr.Zero, false, CREATE_NEW_CONSOLE, IntPtr.Zero, workDir, ref si, out var pi))
+        var ids = row?.EnabledMcps;
+        if (ids == null || ids.Count == 0)
         {
-            int err = Marshal.GetLastWin32Error();
-            Log("CreateProcess failed win32=" + err + " session=" + sessionId);
-            Console.Error.WriteLine("FATAL: CreateProcess grok win32=" + err);
+            Console.WriteLine("MCP none");
+            return;
+        }
+        foreach (string id in ids)
+        {
+            string url = Bobiverse.AgentBase.BaseAgent.McpHosts.TryGetValue(id, out string? host) ? host : "";
+            Console.WriteLine("MCP " + id + (url.Length == 0 ? "" : " " + url));
+        }
+    }
+
+    // Grok stays on the console that started PlanAgent. No second window.
+    static int StartGrokSameConsole(string grok, string workDir, string sessionId, string model, string effort, string brief)
+    {
+        var psi = new ProcessStartInfo(grok)
+        {
+            UseShellExecute = false,
+            CreateNoWindow = false,
+            WorkingDirectory = workDir,
+        };
+        foreach (string arg in new[] { "--no-auto-update", "--no-alt-screen", "--cwd", workDir, "--permission-mode", "plan", "--session-id", sessionId, "--model", model })
+            psi.ArgumentList.Add(arg);
+        if (effort.Length > 0)
+        {
+            psi.ArgumentList.Add("--reasoning-effort");
+            psi.ArgumentList.Add(effort);
+        }
+        psi.ArgumentList.Add(brief);
+        using var p = Process.Start(psi);
+        if (p == null)
+        {
+            Console.Error.WriteLine("FATAL: grok did not start");
             return 6;
         }
-        Log("grok pid=" + pi.dwProcessId + " session=" + sessionId + " via=CreateProcess");
-        WaitForSingleObject(pi.hProcess, 0xFFFFFFFF);
-        GetExitCodeProcess(pi.hProcess, out uint code);
-        CloseHandle(pi.hThread);
-        CloseHandle(pi.hProcess);
-        Log("grok exit=" + code + " session=" + sessionId);
-        return (int)code;
+        Log("grok pid=" + p.Id + " session=" + sessionId + " via=same-console");
+        p.WaitForExit();
+        Log("grok exit=" + p.ExitCode + " session=" + sessionId);
+        return p.ExitCode;
     }
-
-    const uint CREATE_NEW_CONSOLE = 0x00000010;
-
-    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
-    static extern bool CreateProcess(
-        string? lpApplicationName,
-        string lpCommandLine,
-        IntPtr lpProcessAttributes,
-        IntPtr lpThreadAttributes,
-        bool bInheritHandles,
-        uint dwCreationFlags,
-        IntPtr lpEnvironment,
-        string lpCurrentDirectory,
-        ref STARTUPINFO lpStartupInfo,
-        out PROCESS_INFORMATION lpProcessInformation);
-
-    [DllImport("kernel32.dll", SetLastError = true)]
-    static extern uint WaitForSingleObject(IntPtr hHandle, uint dwMilliseconds);
-
-    [DllImport("kernel32.dll", SetLastError = true)]
-    static extern bool GetExitCodeProcess(IntPtr hProcess, out uint lpExitCode);
 
     [DllImport("kernel32.dll", SetLastError = true)]
     static extern bool CloseHandle(IntPtr hObject);
-
-    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
-    struct STARTUPINFO
-    {
-        public int cb;
-        public string? lpReserved;
-        public string? lpDesktop;
-        public string? lpTitle;
-        public int dwX, dwY, dwXSize, dwYSize, dwXCountChars, dwYCountChars, dwFillAttribute, dwFlags;
-        public short wShowWindow, cbReserved2;
-        public IntPtr lpReserved2, hStdInput, hStdOutput, hStdError;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    struct PROCESS_INFORMATION
-    {
-        public IntPtr hProcess;
-        public IntPtr hThread;
-        public int dwProcessId;
-        public int dwThreadId;
-    }
 
     static void UseInteractiveProfile()
     {
