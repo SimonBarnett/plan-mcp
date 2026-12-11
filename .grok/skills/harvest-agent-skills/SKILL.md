@@ -129,3 +129,9 @@ steps are harvested here (bobiverse#3097).
 **Every skill book MUST include this foundation skill** (twin with that book's
 `github:`). Other skills in the book SHOULD link it in one line:
 `Foundation: harvest-agent-skills (honesty box) -> report back to <github>.`
+
+## Harvested lessons (intake)
+
+<!-- harvest-tip:intake-in_c6577a9e98984914 -->
+- Before a warm-start build, check that every discovered toolchain is available on the build seat before installing dependencies; if an SDK is missing, stop and report that gap without claiming compilation succeeded.
+<!-- harvest-lessons-eof -->
