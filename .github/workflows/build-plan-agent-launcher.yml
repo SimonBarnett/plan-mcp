@@ -12,6 +12,10 @@ on:
   pull_request:
     paths:
       - .github/workflows/build-plan-agent-launcher.yml
+      - .cursor/environment.json
+      - global.json
+      - tools/install-dotnet-sdk.sh
+      - tools/verify-dotnet-launcher.sh
       - launcher/**
       - launcher.Tests/**
       - plan-agent/AGENTS.md
@@ -22,6 +26,10 @@ on:
       - "plan-v*"
     paths:
       - .github/workflows/build-plan-agent-launcher.yml
+      - .cursor/environment.json
+      - global.json
+      - tools/install-dotnet-sdk.sh
+      - tools/verify-dotnet-launcher.sh
       - launcher/**
       - launcher.Tests/**
       - plan-agent/AGENTS.md
@@ -31,6 +39,24 @@ permissions:
   contents: read
 
 jobs:
+  linux-restore:
+  # FR #323: build seats without Windows can still restore/test launcher on Ubuntu.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify .NET 8 SDK + launcher restore/test
+        run: |
+          bash ./tools/install-dotnet-sdk.sh
+          bash ./tools/verify-dotnet-launcher.sh
+
+      - name: FR #323 environment pins (pytest)
+        run: |
+          pip install pytest
+          python -m pytest tests/test_fr323_dotnet_sdk_cloud_environment.py -q
+
   validate:
     runs-on: windows-latest
     steps:

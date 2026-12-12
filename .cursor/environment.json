@@ -1,0 +1,5 @@
+{
+  "baseInstall": "[ ! -d '/agent/repos/skills-visionary' ] || cd '/agent/repos/skills-visionary' || exit $?\nbash ./tools/install-dotnet-sdk.sh",
+  "install": "[ ! -d '/agent/repos/skills-visionary' ] || cd '/agent/repos/skills-visionary' || exit $?\npython3 -m pip install --user -r requirements-test.txt pytest",
+  "start": ""
+}
