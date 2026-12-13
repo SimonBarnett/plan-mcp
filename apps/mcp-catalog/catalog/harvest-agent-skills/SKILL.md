@@ -129,3 +129,13 @@ steps are harvested here (bobiverse#3097).
 **Every skill book MUST include this foundation skill** (twin with that book's
 `github:`). Other skills in the book SHOULD link it in one line:
 `Foundation: harvest-agent-skills (honesty box) -> report back to <github>.`
+<!-- harvest-tip:intake-in_c6577a9e98984914 -->
+- Before a warm-start build, check that every discovered toolchain is available on the build seat before installing dependencies; if an SDK is missing, stop and report that gap without claiming compilation succeeded.
+<!-- harvest-tip:intake-in_ens_ad5e0c0ac112 -->
+- An Amplify welcome page means the hostname is not serving the repo yet. The catalog has to be a Next SSR app under apps/mcp-catalog, and the Amplify app has to be WEB_COMPUTE with that app root, or the domain stays on the placeholder.
+
+## Harvested lessons (intake)
+
+<!-- harvest-tip:intake-in_cb981e1ca463497e -->
+- When mcp-catalog-dag fails on npm test, grep tests for stale plan.ntsa.uk needles before blaming the FR skill diff.
+<!-- harvest-lessons-eof -->
