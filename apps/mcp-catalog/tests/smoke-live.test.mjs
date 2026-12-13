@@ -19,7 +19,7 @@ test('package.json exposes smoke:live', () => {
 });
 
 test('smoke-mcp-live.mjs targets plan-mcp.ntsa.uk and checks GET / + list_catalog', () => {
-  assert.match(script, /plan\.ntsa\.uk/);
+  assert.match(script, /plan-mcp\.ntsa\.uk/);
   assert.match(script, /SMOKE_MCP_ORIGIN/);
   assert.match(script, /list_catalog/);
   assert.match(script, /GET \//);
@@ -31,10 +31,10 @@ test('smoke-mcp-live.mjs targets plan-mcp.ntsa.uk and checks GET / + list_catalo
 test('docs/amplify-hosting.md has Live evidence (FR-I) paste instructions', () => {
   assert.match(hostingDoc, /Live evidence \(FR-I\)/);
   assert.match(hostingDoc, /npm run smoke:live/);
-  assert.match(hostingDoc, /plan\.ntsa\.uk/);
+  assert.match(hostingDoc, /plan-mcp\.ntsa\.uk/);
 });
 
 test('app README documents smoke:live', () => {
   assert.match(readme, /smoke:live/);
-  assert.match(readme, /plan\.ntsa\.uk/);
+  assert.match(readme, /plan-mcp\.ntsa\.uk/);
 });

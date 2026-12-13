@@ -25,7 +25,7 @@ test('amplify.yml uses apps/mcp-catalog appRoot and Node 20 preBuild', () => {
 test('docs/amplify-hosting.md names WEB_COMPUTE, app root, and forbids secrets', () => {
   assert.match(hostingDoc, /WEB_COMPUTE/);
   assert.match(hostingDoc, /apps\/mcp-catalog/);
-  assert.match(hostingDoc, /plan\.ntsa\.uk/);
+  assert.match(hostingDoc, /plan-mcp\.ntsa\.uk/);
   assert.match(hostingDoc, /no secrets|Do not store tokens|forbid/i);
   assert.match(hostingDoc, /FR-H|Slab/);
   assert.match(hostingDoc, /Not `WEB` \(static\)|Not WEB \(static\)|Not `WEB`/);

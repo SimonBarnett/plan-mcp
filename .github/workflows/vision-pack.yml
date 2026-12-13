@@ -33,6 +33,8 @@ jobs:
           python-version: "3.12"
       - name: catalog mirrors match .grok skills (FR #182)
         run: python tools/build-skill-dag.py --check
+      - name: Pin visionary opening intake pytest (FR #302)
+        run: pip install pytest && pytest tests/test_fr302_visionary_opening_intake.py -q
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
