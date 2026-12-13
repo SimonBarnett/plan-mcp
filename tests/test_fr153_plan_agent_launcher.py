@@ -104,6 +104,7 @@ def test_fr153_ci_workflow_pins():
     assert "dotnet-version: 8.0.x" in text
     assert "dotnet publish" in text
     assert "dotnet test" in text
+    assert "test_fr153_plan_agent_launcher.py" in text
     assert "PlanAgent.csproj" in text
     assert "--version" in text
     assert "--smoke" in text
