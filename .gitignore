@@ -10,5 +10,6 @@ launcher/out/
 *.suo
 .vs/
 tools/out/
+release-pack-staging/
 .bobiverse-seat
 
