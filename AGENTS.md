@@ -6,10 +6,11 @@ Repo: `SimonBarnett/plan-mcp` (plan-mcp.ntsa.uk).
 > 1. ALWAYS harvest how-to-plan lessons and file EVERY issue / FR / bug / gap
 >    to the Bob intake webhook in the SAME turn. Never leave a finding unfiled.
 > 2. File with intake (no secret or login needed; `POST https://bob.ntsa.uk/bob/v1/intake`):
->    `Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp -Kind issue|fr|skill|harvest -Title "short title" -Body "what / where / evidence / fix"`
+>    `.\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp -Kind issue|fr|skill|harvest -Title "short title" -Body "what / where / evidence / fix"`
+>    (Linux without PowerShell: [`docs/intake-direct-fallback.md`](docs/intake-direct-fallback.md).)
 > 3. BEFORE finishing ANY Plan / visionary session:
->    `Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Summary "..." -Lesson "one how-to-plan playbook line"`
->    then `Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Flush`
+>    `.\scripts\Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Summary "..." -Lesson "one how-to-plan playbook line"`
+>    then `.\scripts\Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Flush`
 > 4. Never put a token, password, key, or private hostname in a filing or skill.
 
 ## VIS-05 / CAST IRON: harvest home is plan-mcp

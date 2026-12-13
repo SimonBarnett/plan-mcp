@@ -1,0 +1,4 @@
+bobiverse_source_sha=b6405b9769ecf8daf6c48f8ca16db14de4ded0a2
+imported_paths=common/scripts/Report-BobiverseIntakeIssue.ps1; common/scripts/Invoke-BobiverseHarvest.ps1
+dest=scripts/
+import_note=plan-mcp FR #324 vendors intake/harvest helpers for Plan seats; plan-mcp aliases skills-visionary in product defaults
