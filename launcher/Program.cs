@@ -236,17 +236,8 @@ static class Program
         if (ids == null) return;
         foreach (string id in ids)
         {
-            if (!Bobiverse.AgentBase.BaseAgent.McpHosts.TryGetValue(id, out string? url))
+            if (!Bobiverse.AgentBase.BaseAgent.TryEndpoint(id, row?.McpInfoUrls, out string name, out string? url))
                 continue;
-            string name = id.ToLowerInvariant() switch
-            {
-                "plan-mcp" => "plan",
-                "priority-mcp" => "priority-catalog",
-                "bob-mcp" => "skill-dag",
-                "jeeves-mcp" => "jeeves",
-                _ => "",
-            };
-            if (name.Length == 0) continue;
             if (DryRun)
             {
                 Console.WriteLine("would run: grok mcp add --transport http " + name + " " + url);
@@ -333,7 +324,7 @@ static class Program
         }
         foreach (string id in ids)
         {
-            string url = Bobiverse.AgentBase.BaseAgent.McpHosts.TryGetValue(id, out string? host) ? host : "";
+            string url = Bobiverse.AgentBase.BaseAgent.TryEndpoint(id, row?.McpInfoUrls, out _, out string? host) ? host : "";
             Console.WriteLine("MCP " + id + (url.Length == 0 ? "" : " " + url));
         }
     }
@@ -472,23 +463,48 @@ static class Program
     {
         int tokens = ContextTokens(context);
         string mid = (model ?? "").Trim().Replace("\\", "").Replace("\"", "");
-        if (mid.Length == 0 || tokens <= 0) return;
         string eff = (effort ?? "").Trim().ToLowerInvariant();
-        var json = new StringBuilder();
-        json.Append("{\"model\":{\"");
-        json.Append(mid);
-        json.Append("\":{\"context_window\":");
-        json.Append(tokens);
-        json.Append("}},\"models\":{\"default\":\"");
-        json.Append(mid);
-        json.Append('"');
-        if (eff is "low" or "medium" or "high")
+        var servers = new StringBuilder();
+        var row = ModelsWebhook.Last;
+        if (row?.EnabledMcps != null)
         {
-            json.Append(",\"default_reasoning_effort\":\"");
-            json.Append(eff);
-            json.Append('"');
+            foreach (string id in row.EnabledMcps)
+            {
+                if (!Bobiverse.AgentBase.BaseAgent.TryEndpoint(id, row.McpInfoUrls, out string name, out string url))
+                    continue;
+                if (servers.Length > 0) servers.Append(',');
+                servers.Append('"').Append(name.Replace("\"", "")).Append("\":{\"url\":\"")
+                    .Append(url.Replace("\"", "")).Append("\"}");
+            }
         }
-        json.Append("}}");
+        if ((mid.Length == 0 || tokens <= 0) && servers.Length == 0) return;
+        var json = new StringBuilder();
+        json.Append('{');
+        bool wrote = false;
+        if (mid.Length > 0 && tokens > 0)
+        {
+            json.Append("\"model\":{\"");
+            json.Append(mid);
+            json.Append("\":{\"context_window\":");
+            json.Append(tokens);
+            json.Append("}},\"models\":{\"default\":\"");
+            json.Append(mid);
+            json.Append('"');
+            if (eff is "low" or "medium" or "high")
+            {
+                json.Append(",\"default_reasoning_effort\":\"");
+                json.Append(eff);
+                json.Append('"');
+            }
+            json.Append('}');
+            wrote = true;
+        }
+        if (servers.Length > 0)
+        {
+            if (wrote) json.Append(',');
+            json.Append("\"mcp_servers\":{").Append(servers).Append('}');
+        }
+        json.Append('}');
         psi.Environment["GROK_CONFIG"] = json.ToString();
     }
 
