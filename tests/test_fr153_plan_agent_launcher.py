@@ -1,6 +1,7 @@
 """FR #153: PlanAgent.exe .NET launcher (mirrors priority-mcp PriorityAgent.exe)."""
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,6 +54,37 @@ def test_fr153_program_flags():
         assert needle in prog, f"Program.cs missing {needle}"
 
 
+def _opening_brief(prog: str) -> str:
+    m = re.search(
+        r"internal const string OpeningBrief\s*=(?P<body>.*?Follow the visionary skill from the MCP\.\")",
+        prog,
+        re.S,
+    )
+    assert m, "OpeningBrief constant missing in Program.cs"
+    return m.group("body").lower()
+
+
+def test_fr301_opening_brief_mcp_one_card():
+    """FR #301: MCP-only OpeningBrief, one start card, typed brief before more cards."""
+    prog = (LAUNCHER / "Program.cs").read_text(encoding="utf-8")
+    brief = _opening_brief(prog)
+
+    assert "load skills only from connected mcps" in brief
+    assert "plan-mcp.ntsa.uk/mcp" in brief
+    assert "list_catalog" in brief and "get_skill" in brief
+    assert "do not read a local git clone" in brief
+    assert "skill.md on disk" in brief
+    assert "catalog is down" in brief and "do not fall back" in brief
+    assert "one multiple-choice card" in brief
+    assert "fr digest" in brief
+    assert "only if they chose" in brief
+    assert "type the brief" in brief
+    assert "no further cards until that brief" in brief
+    assert "no vision pack" in brief
+    # Old brief asked for Project shape before the operator typed the brief.
+    assert "project shape" not in brief
+
+
 def test_fr153_tests_project_uses_dotnet_test():
     csproj = TESTS / "PlanAgent.Tests.csproj"
     assert csproj.is_file()
@@ -72,6 +104,7 @@ def test_fr153_ci_workflow_pins():
     assert "dotnet-version: 8.0.x" in text
     assert "dotnet publish" in text
     assert "dotnet test" in text
+    assert "test_fr153_plan_agent_launcher.py" in text
     assert "PlanAgent.csproj" in text
     assert "--version" in text
     assert "--smoke" in text
