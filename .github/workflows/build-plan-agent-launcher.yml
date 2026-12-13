@@ -12,6 +12,10 @@ on:
   pull_request:
     paths:
       - .github/workflows/build-plan-agent-launcher.yml
+      - .bobiverse/build.yml
+      - scripts/Pack-PlanAgentRelease.ps1
+      - scripts/Invoke-PlanAgentLauncherBuildSuite.ps1
+      - tests/test_fr305_bobiverse_build_yml.py
       - launcher/**
       - launcher.Tests/**
       - plan-agent/AGENTS.md
@@ -22,6 +26,10 @@ on:
       - "plan-v*"
     paths:
       - .github/workflows/build-plan-agent-launcher.yml
+      - .bobiverse/build.yml
+      - scripts/Pack-PlanAgentRelease.ps1
+      - scripts/Invoke-PlanAgentLauncherBuildSuite.ps1
+      - tests/test_fr305_bobiverse_build_yml.py
       - launcher/**
       - launcher.Tests/**
       - plan-agent/AGENTS.md
