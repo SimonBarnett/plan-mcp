@@ -1,0 +1,5 @@
+{
+  "baseInstall": "bash ./tools/install-dotnet-sdk.sh",
+  "install": "python3 -m pip install --user -r requirements-test.txt pytest",
+  "start": ""
+}
