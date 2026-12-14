@@ -49,8 +49,28 @@ def test_fr153_program_flags():
         "plan-mcp.ntsa.uk/mcp",
         "FR digest",
         "Do not read a local git clone",
+        "Load skills only from connected MCPs",
+        "ONE multiple-choice card",
+        "No further cards until that brief is in",
+        "Suggest owner/repo choices only if they chose",
     ):
         assert needle in prog, f"Program.cs missing {needle}"
+    assert "Project shape" not in prog, "OpeningBrief must not ask shape before typed brief"
+
+
+def test_fr301_opening_brief_before_start_cards():
+    """FR #301: MCP-only open, one start card, FR-only repo suggest, typed brief gate."""
+    prog = (LAUNCHER / "Program.cs").read_text(encoding="utf-8")
+    start = prog.index("internal const string OpeningBrief")
+    brief = prog[start : prog.index(";", start)]
+    for needle in (
+        "list_catalog then get_skill visionary",
+        "Do not fall back to a clone",
+        "building something new",
+        "creating an FR digest",
+        "let the operator type the brief",
+    ):
+        assert needle in brief, f"OpeningBrief missing {needle}"
 
 
 def test_fr153_tests_project_uses_dotnet_test():

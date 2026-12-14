@@ -101,6 +101,9 @@ jobs:
           dotnet restore launcher.Tests/PlanAgent.Tests.csproj
           dotnet test launcher.Tests/PlanAgent.Tests.csproj -c Release --no-restore
 
+      - name: Pin OpeningBrief pytest (FR #153 / FR #301)
+        run: pip install pytest && pytest tests/test_fr153_plan_agent_launcher.py -q
+
       - name: Verify PlanAgent.exe embeds GANTT icon (FR #281)
         run: |
           pip install pefile
