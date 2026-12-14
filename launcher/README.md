@@ -48,7 +48,19 @@ Tags `plan-vX.Y.Z` (and `launcher-vX.Y.Z`) stamp the Version via
 dotnet test launcher.Tests/PlanAgent.Tests.csproj -c Release
 ```
 
-CI: `.github/workflows/build-plan-agent-launcher.yml` (publish + test + `--version` + `--smoke` on windows-latest).
+On Linux cloud / build seats without Windows (FR #323), install the pinned SDK
+then restore and run unit tests (publish stays Windows-only):
+
+```bash
+bash tools/install-dotnet-sdk.sh
+bash tools/verify-dotnet-launcher.sh
+```
+
+Repo-managed Cursor environments run `tools/install-dotnet-sdk.sh` via
+`.cursor/environment.json` `baseInstall`.
+
+CI: `.github/workflows/build-plan-agent-launcher.yml` (`linux-restore` on
+ubuntu-latest; publish + test + `--version` + `--smoke` on windows-latest).
 
 ## Out of scope (later FRs)
 
