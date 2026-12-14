@@ -53,6 +53,35 @@ def test_fr153_program_flags():
         assert needle in prog, f"Program.cs missing {needle}"
 
 
+def test_fr301_opening_brief_mcp_one_card():
+    """FR #301: MCP-only skills, one start card, FR-only repo suggestions, typed brief."""
+    prog = (LAUNCHER / "Program.cs").read_text(encoding="utf-8")
+    for needle in (
+        "Load skills only from connected MCPs",
+        "plan-mcp.ntsa.uk/mcp",
+        "list_catalog then get_skill visionary",
+        "Do not read a local git clone",
+        "~/.grok/skills",
+        "SKILL.md on disk",
+        "Do not fall back to a clone",
+        "ONE multiple-choice card",
+        "building something new",
+        "FR digest",
+        "owner/repo choices only if",
+        "let the operator type the brief",
+        "No further cards until that brief is in",
+        "No vision pack, park, or repo create before the brief",
+    ):
+        assert needle in prog, f"OpeningBrief missing {needle!r}"
+    for forbidden in (
+        "Project shape",
+        "ask_user_question",
+        "Order: (1)",
+        "three",
+    ):
+        assert forbidden not in prog, f"OpeningBrief must not require {forbidden!r}"
+
+
 def test_fr153_tests_project_uses_dotnet_test():
     csproj = TESTS / "PlanAgent.Tests.csproj"
     assert csproj.is_file()
@@ -77,6 +106,8 @@ def test_fr153_ci_workflow_pins():
     assert "--smoke" in text
     assert "plan-agent-exe" in text
     assert "plan-v" in text
+    assert "pytest" in text
+    assert "test_fr153_plan_agent_launcher.py" in text
     # Must not claim ownership of the whole plan-agent/** tree (FR #152 CI).
     assert "plan-agent/**" not in text
 
