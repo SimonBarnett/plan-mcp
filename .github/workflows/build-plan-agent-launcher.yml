@@ -18,6 +18,7 @@ on:
       - tools/verify-dotnet-launcher.sh
       - launcher/**
       - launcher.Tests/**
+      - tests/test_fr153_plan_agent_launcher.py
       - plan-agent/AGENTS.md
       - plan-agent/.grok/skills/**
   push:
@@ -32,6 +33,7 @@ on:
       - tools/verify-dotnet-launcher.sh
       - launcher/**
       - launcher.Tests/**
+      - tests/test_fr153_plan_agent_launcher.py
       - plan-agent/AGENTS.md
       - plan-agent/.grok/skills/**
 
@@ -100,6 +102,11 @@ jobs:
         run: |
           dotnet restore launcher.Tests/PlanAgent.Tests.csproj
           dotnet test launcher.Tests/PlanAgent.Tests.csproj -c Release --no-restore
+
+      - name: FR #153/#301 launcher pin tests (pytest)
+        run: |
+          pip install pytest
+          python -m pytest tests/test_fr153_plan_agent_launcher.py -q
 
       - name: Verify PlanAgent.exe embeds GANTT icon (FR #281)
         run: |
