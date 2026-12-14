@@ -1,0 +1,34 @@
+# CAST IRON: Plan Agent launcher only. No bob MSI, no jeeves, no airc/Ergo.
+# Catalog: SimonBarnett/bobiverse FR #13449 points yml at this repo.
+machine: flamingo
+baseline: last_release_tag
+channel: "#bobiverse"
+max_parallel_builds: 1
+suites:
+  - name: plan-agent-recipe
+    cmd: python -m pytest -q -p no:cacheprovider tests/test_fr305_bobiverse_build_yml.py
+    cwd: .
+    timeout: 1800
+  - name: launcher
+    cmd: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Invoke-PlanAgentLauncherBuildSuite.ps1
+    cwd: .
+    timeout: 3600
+  - name: agent-gates
+    cmd: python -m pytest -q -p no:cacheprovider tests
+    cwd: .
+    timeout: 3600
+pack:
+  cmd: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Pack-PlanAgentRelease.ps1 -RepoRoot . -OutDir {{out_dir}} -Version {{version}}
+  artifacts:
+    - PlanAgent.exe
+    - PlanAgent.exe.sha256
+    - plan-agent-AGENTS.md
+    - PlanAgent.MANIFEST.json
+release:
+  target: github-prerelease
+  tag: "plan-v{{version}}"
+  never_latest: true
+install_test:
+  machine: flamingo
+  note: "PlanAgent.exe release only; standalone MSI is tools/build_plan_agent_msi.py (VIS-07), not this recipe."
+  products: []
