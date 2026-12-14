@@ -107,10 +107,13 @@ Reusable how-to-plan playbooks land here via **Bob intake** (and optional PRs)
 - see [`AGENTS.md`](AGENTS.md) and [`docs/skill-harvest-log.md`](docs/skill-harvest-log.md).
 
 ```text
-Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp -Kind harvest -Title '...' -Body '...'
-Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Summary '...' -Lesson '...'
-Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Flush
+.\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/plan-mcp -Kind harvest -Title '...' -Body '...'
+.\scripts\Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Summary '...' -Lesson '...'
+.\scripts\Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/plan-mcp -Flush
 ```
+
+Helpers live under [`scripts/`](scripts/). Without PowerShell, use
+[`docs/intake-direct-fallback.md`](docs/intake-direct-fallback.md).
 
 **Never** harvest how-to-plan to `SimonBarnett/bobiverse`. Plan content
 (requirements, designs, FR lists) stays in the plan folder / product
